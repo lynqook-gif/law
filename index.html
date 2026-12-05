@@ -294,7 +294,7 @@
   }
 </style>
 <link rel="stylesheet" href="design/dashboard.css?v=20261125-minimal2">
-<script defer src="design/dashboard.js?v=20261125-notice1"></script>
+<script defer src="design/dashboard.js?v=20261205-notice2"></script>
 </head>
 <body>
 <header class="nav">
@@ -399,7 +399,7 @@
             <input type="text" id="suppRound" placeholder="예: 1" style="width:80px">
           </div>
           <div class="field"><label>회계연도</label>
-            <input type="text" id="fiscalYear" placeholder="예: 2026" style="width:100px">
+            <input type="text" id="fiscalYear" placeholder="예: 2027" style="width:100px">
           </div>
           <div class="field"><label>법인명</label>
             <input type="text" id="corpName" value="학교법인 ○○학원" style="width:190px">
@@ -519,7 +519,7 @@
       <h2>법인전입금 관리</h2>
       <p class="desc">교직원 법정부담금(연금·건강보험·재해보상)을 학교별로 산정하고, 전입(전출)금 종류별 예정액·전출액·잔액을 관리해요. 산정된 법정부담금은 아래 관리대장으로 자동 연결돼요.</p>
       <div class="form-line">
-        <div class="field"><label>회계연도</label><input type="text" id="trYear" placeholder="예: 2026" style="width:100px"></div>
+        <div class="field"><label>회계연도</label><input type="text" id="trYear" placeholder="예: 2027" style="width:100px"></div>
         <div class="field"><label>법인명</label><input type="text" id="trCorp" value="학교법인 ○○학원" style="width:190px"></div>
       </div>
       <div class="btn-row noprint" style="margin-top:12px">
@@ -722,7 +722,7 @@
         <button class="btn sm" onclick="closeAuditPreview()">← 입력으로 돌아가기</button>
       </div>
       <div class="doc-guide noprint"><b class="gt">📌 유의사항 (이 안내는 인쇄되지 않아요)</b><ul>
-        <li>반드시 감사가 자필 서명할 것.</li>
+        <li>감사가 반드시 자필로 서명해야 해요.</li>
         <li>위법·부당한 사례를 발견할 수 있었는데도 감사보고서에 적지 않으면 해당 감사에게도 책임이 있어요.</li>
       </ul></div>
       <div id="auditPaperHost"></div>
@@ -973,7 +973,7 @@
     <div class="subpanel" id="panel-boardinput">
       <div class="card">
         <h2>✏️ 이사회 회의 기초자료</h2>
-        <p class="desc">사립학교법 제18조의2에 따른 필수 기재사항(소집통지일·이사정수·재적이사·참석/결석·안건·의결·회의내용·작성자 등)을 여기서 한 번 작성하면, 왼쪽 메뉴의 개최통보·회의록 표지·참석자명부·회의록 4개 문서에 자동으로 반영돼요.</p>
+        <p class="desc">사립학교법 제18조의2와 지침 [서식13]의 기재사항(소집통지일·이사정수·재적이사·참석/결석·안건·의결·회의내용·작성자 등)을 여기서 한 번 작성하면, 왼쪽 메뉴의 개최통보·회의록 표지·참석자명부·회의록 4개 문서에 자동으로 반영돼요.</p>
         <div class="btn-row" style="margin-bottom:10px">
           <button class="btn" onclick="addBoardMeeting()">+ 회의 추가</button>
           <button class="btn accent" onclick="downloadBoardMeetingTemplate()">⬇ 양식 받기</button>
@@ -1036,7 +1036,7 @@
         <li>회의 진행 내용: 안건별로 제안설명·질문·토의·동의·제청·표결·가결·선포 과정을 적고, <b>전차 회의록 낭독·통과</b> 절차를 넣으세요. 예·결산은 <b>총액을 반드시 표기</b>해야 해요.</li>
         <li>결산 이사회에는 <b>감사가 반드시 참석</b>해서 감사보고를 해야 해요.</li>
         <li>회의록이 2장 이상이면 참석임원(3인)이 간서명, 출석임원 전원은 자필 서명해야 해요(사립학교법 제18조의2 제2항).</li>
-        <li>의사정족수: 재적이사 과반수 출석 / 의결정족수: 이사정수 과반수 찬성 (사립학교법 제18조)</li>
+        <li>정관에 따로 정한 게 없으면 재적이사 과반수 출석으로 열고, 이사 정수 과반수 찬성으로 의결해요(사립학교법 제18조).</li>
         <li>제출할 때는 사본에 원본대조자의 직·성명을 적고 서명하세요.</li>
       </ul></div>
       <div id="boardMinutesHost"></div>
@@ -1780,6 +1780,23 @@ function wireDropZone(dropId,fileInputId){
     input.dispatchEvent(new Event('change'));
   }});
 }
+/* 파일 올리기 버튼이 있는 카드에도 끌어다 놓기 (2026-12-05) — 놓은 파일은 파일 선택과 같은 처리(같은 형식 검사)를 거침 */
+(function wireButtonDrops(){
+  const used=new Set();
+  document.querySelectorAll('button[onclick*="File\').click()"]').forEach(btn=>{
+    const m=btn.getAttribute('onclick').match(/getElementById\('([A-Za-z]+File)'\)\.click\(\)/);if(!m)return;
+    const input=document.getElementById(m[1]);if(!input)return;
+    let zone=btn.closest('.card')||btn.parentElement;if(used.has(zone))zone=btn;used.add(zone);
+    const exts=(input.getAttribute('accept')||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
+    if(!btn.title)btn.title='파일을 여기로 끌어다 놓아도 돼요';
+    ['dragover','dragenter'].forEach(ev=>zone.addEventListener(ev,e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files')){e.preventDefault();zone.classList.add('file-drag-over');}}));
+    ['dragleave','drop'].forEach(ev=>zone.addEventListener(ev,()=>zone.classList.remove('file-drag-over')));
+    zone.addEventListener('drop',e=>{const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(!f)return;e.preventDefault();
+      if(exts.length&&!exts.some(x=>f.name.toLowerCase().endsWith(x))){alert(exts.join(', ')+' 파일만 올릴 수 있어요.');return;}
+      input.files=e.dataTransfer.files;input.dispatchEvent(new Event('change'));});
+  });
+  const st=document.createElement('style');st.textContent='@media screen{.file-drag-over{outline:2px dashed #3b82f6;outline-offset:3px}}';document.head.appendChild(st);
+})();
 wireDropZone('prevBudgetDrop','loadPrevBudget');
 wireDropZone('thisBudgetDrop','loadThisBudget');
 
@@ -1972,9 +1989,9 @@ function openPreview(){
 /* ===== 감사보고서 탭 — 사학기관 예산편성및운영지침 [서식26](예시) ===== */
 /* 입력칸(또는 엑셀 업로드) 값으로 문서를 만들고, 비어있는 칸은 결산 화면의 회계연도·법인명, 이사회 명단의 '감사'로 채움 */
 const AUDIT_FIELDS=[
-  ['year','회계연도','예: 2025'],['corp','법인명','학교법인 ○○학원'],
+  ['year','회계연도','예: 2026'],['corp','법인명','학교법인 ○○학원'],
   ['from','감사대상기간 시작','비우면 회계연도 3.1'],['to','감사대상기간 끝','비우면 다음해 2월 말일'],
-  ['result','감사결과',''],['findings','지적사항',''],['date','작성일','예: 2026. 5. 20.'],
+  ['result','감사결과',''],['findings','지적사항',''],['date','작성일','예: 2027. 5. 20.'],
   ['auditor1','감사1 성명','비우면 이사회 명단'],['auditor2','감사2 성명','비우면 이사회 명단'],
   ['witOrg','입회인 소속','비우면 법인명'],['witTitle','입회인 직',''],['witName','입회인 성명',''],['to2','수신','비우면 "법인명 이사장 귀하"']
 ];
@@ -3430,7 +3447,7 @@ function renderBoardMeetings(){
     let agendaRows='';
     mt.agendas.forEach((a,j)=>{
       agendaRows+=`<div class="form-line" style="margin-top:6px;flex-wrap:wrap;padding:8px;background:var(--bg);border-radius:10px">
-        <div class="field" style="flex:2;min-width:220px"><label>${j+1}. 안건명</label><input value="${esc(a.title)}" data-i="${i}" data-j="${j}" data-f="agTitle" placeholder="예: 2026학년도 법인회계 예산(안) 심의"></div>
+        <div class="field" style="flex:2;min-width:220px"><label>${j+1}. 안건명</label><input value="${esc(a.title)}" data-i="${i}" data-j="${j}" data-f="agTitle" placeholder="예: 2027학년도 법인회계 예산(안) 심의"></div>
         <div class="field" style="min-width:110px"><label>동의자</label><input value="${esc(a.agree)}" data-i="${i}" data-j="${j}" data-f="agAgree" placeholder="이사 ○○○"></div>
         <div class="field" style="min-width:110px"><label>재청자</label><input value="${esc(a.second)}" data-i="${i}" data-j="${j}" data-f="agSecond" placeholder="이사 ○○○"></div>
         <div class="field" style="min-width:70px"><label>찬성</label><input value="${esc(a.yes)}" data-i="${i}" data-j="${j}" data-f="agYes" style="width:70px" placeholder="5"></div>
