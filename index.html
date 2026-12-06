@@ -293,7 +293,7 @@
     .sec-head h2{font-size:20px;}
   }
 </style>
-<link rel="stylesheet" href="design/dashboard.css?v=20261206-2">
+<link rel="stylesheet" href="design/dashboard.css?v=20261207-1">
 <script defer src="design/dashboard.js?v=20261206-2"></script>
 </head>
 <body>
@@ -2054,7 +2054,7 @@ function downloadAuditTemplate(){
   const ws=XLSX.utils.aoa_to_sheet([["항목","값"],...AUDIT_FIELDS.map(([k,label])=>[label,auditReport[k]||''])]);
   ws['!cols']=[{wch:20},{wch:70}];
   XLSX.utils.book_append_sheet(wb,ws,"감사보고서");
-  XLSX.writeFile(wb,'감사보고서_템플릿.xlsx');
+  XLSX.writeFile(wb,'감사보고서_양식.xlsx');
 }
 function uploadAuditFile(file){
   const msg=document.getElementById('auditUploadMsg');
@@ -2601,7 +2601,7 @@ function downloadFormsTemplate(){
     XLSX.utils.book_append_sheet(wb,ws,formSheetName(f));
   });
   const yr=document.getElementById('fiscalYear').value||'';
-  XLSX.writeFile(wb,`${yr?yr+'_':''}법인회계_부속서식_템플릿.xlsx`);
+  XLSX.writeFile(wb,`${yr?yr+'_':''}법인회계_부속서식_양식.xlsx`);
 }
 function handleFormsFile(file){
   const msg=document.getElementById('formsUploadMsg');const rd=new FileReader();
@@ -3408,7 +3408,7 @@ function downloadBoardMemberTemplate(){
   const ws=XLSX.utils.aoa_to_sheet(aoa);
   ws['!cols']=[{wch:10},{wch:12},{wch:8},{wch:22},{wch:12},{wch:26},{wch:12},{wch:20}];
   XLSX.utils.book_append_sheet(wb,ws,"이사회명단");
-  XLSX.writeFile(wb,`이사회_명단_템플릿.xlsx`);
+  XLSX.writeFile(wb,`이사회_명단_양식.xlsx`);
 }
 /* 이사회 엑셀 열 이름 별칭 (2026-11-23) — 순서는 예전 양식 열 순서 */
 const BOARD_MEMBER_SPEC=[{key:'type',alias:['직위','구분']},{key:'name',alias:['성명','이름']},{key:'age',alias:['연령','나이']},{key:'term',alias:['임기']},
@@ -3541,7 +3541,7 @@ function downloadBoardMeetingTemplate(){
   const wsAg=XLSX.utils.aoa_to_sheet([agHead,...agRows]);
   wsAg['!cols']=[{wch:8},{wch:32},{wch:14},{wch:14},{wch:8},{wch:8},{wch:20}];
   XLSX.utils.book_append_sheet(wb,wsAg,"안건");
-  XLSX.writeFile(wb,`이사회_회의록_템플릿.xlsx`);
+  XLSX.writeFile(wb,`이사회_회의록_양식.xlsx`);
 }
 function handleBoardMeetingFile(file){
   const msg=document.getElementById('boardMeetingUploadMsg');const rd=new FileReader();
