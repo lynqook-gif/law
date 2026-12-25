@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>업무편람 서식·찾기 (2026 학교법인 업무편람)</title>
+<style>
+  :root{
+    --navy:#1a2a4a; --navy2:#243b63; --navy-light:#e8edf5;
+    --accent:#3d6fb4; --line:#d5dbe6; --bg:#f4f6fa;
+    --ink:#1f2937; --muted:#5b6472; --good:#1f7a4d; --warn:#9a6500; --warn-soft:#fff6df;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","맑은 고딕","Malgun Gothic",-apple-system,BlinkMacSystemFont,sans-serif;font-size:15px;line-height:1.6;}
+  header.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:20px 28px;position:relative;}
+  header.top h1{margin:0;font-size:22px;letter-spacing:-.3px;}
+  header.top p{margin:6px 0 0;font-size:13px;opacity:.9;}
+  .contact{position:absolute;top:16px;right:clamp(14px,4vw,28px);display:inline-flex;align-items:center;min-height:38px;padding:8px 16px;background:#fff;border:1px solid #dce8f7;border-radius:999px;font-weight:700;font-size:14px;color:#163b66;text-decoration:none;white-space:nowrap;}
+  .wrap{max-width:1280px;margin:0 auto;padding:20px 24px 50px;}
+  html.in-frame .wrap{padding-bottom:4px!important;} /* 메뉴 안: 아래 빈 곳 없이 내용 높이에 맞춤 */
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px;box-shadow:0 1px 3px rgba(26,42,74,.06);}
+  .card h2{margin:0 0 12px;font-size:16px;color:var(--navy);border-left:4px solid var(--accent);padding-left:10px;}
+  .mtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+  .mtabs button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:9px 18px;font:600 15px inherit;font-family:inherit;cursor:pointer;}
+  .mtabs button.on{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .btn{border:none;border-radius:8px;padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:6px;text-decoration:none;line-height:1.3;}
+  .btn-primary{background:var(--navy);color:#fff;} .btn-primary:hover{background:var(--navy2);}
+  .btn-ghost{background:var(--navy-light);color:var(--navy);} .btn-ghost:hover{background:#dbe3f0;}
+  .btn-line{background:#fff;color:var(--navy);border:1px solid var(--line);} .btn-line:hover{border-color:var(--accent);color:var(--accent);}
+  .btn-sm{padding:5px 10px;font-size:13px;}
+  .btn-danger{background:#fbe9e7;color:#b0392b;}
+  input[type=search],input[type=text]{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink);width:100%;}
+  input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(61,111,180,.12);}
+  .muted{color:var(--muted);font-size:13px;}
+  .badge{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-left:4px;vertical-align:1px;white-space:nowrap;}
+  .b-law{background:#e7eefb;color:#1f4f99;} .b-ex{background:#eef1f5;color:#4b5563;}
+  .b-when{background:var(--warn-soft);color:var(--warn);} .b-fill{background:#e7f4ed;color:var(--good);} .b-who{background:#f3e8f7;color:#6b2c86;}
+  .notice{background:var(--warn-soft);border:1px solid #f1dca6;border-radius:10px;padding:10px 14px;font-size:14px;color:#5a4300;margin:0 0 14px;}
+  .notice.blue{background:#eef4fc;border-color:#cfe0f5;color:#1f3d66;}
+  /* 배치 간격(디자인 바꿀 때 여기서) */
+  .src-line{margin:-6px 0 14px;} .src-line .src-n{display:none;} .lead{margin:-6px 0 10px;} .after{margin:6px 0 0;} .msg{margin:8px 0 0;}
+  .search-card .name-res{margin-top:10px;} .find-form{display:flex;gap:8px;white-space:nowrap;} .find-res{margin-top:8px;} .src-note{margin-top:12px;}
+  .bundle-note{margin:10px 0 4px;} .find-sit{margin:6px 0 4px;} .common-store{margin-top:10px;}
+  /* 3단계 흐름: 배치 값(폭·칸 수·간격)은 여기 한곳 */
+  .mtabs{margin-bottom:10px;} .mtabs button{padding:6px 14px;font-size:14px;}
+  ol.flow{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+  ol.flow button{width:100%;text-align:left;border:none;border-bottom:3px solid var(--line);background:none;padding:6px 2px 8px;font-family:inherit;font-size:15px;font-weight:600;color:var(--muted);cursor:pointer;}
+  ol.flow button[aria-current]{border-bottom-color:var(--navy);color:var(--navy);font-weight:800;}
+  ol.flow button:disabled{cursor:default;opacity:.55;}
+  ol.flow small{display:block;font-weight:400;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.4em;}
+  .flow-h{margin:0 0 12px;font-size:17px;color:var(--navy);}
+  .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;margin-bottom:18px;}
+  .tile{display:flex;flex-direction:column;gap:4px;min-height:92px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:14px 16px;font-family:inherit;color:var(--ink);cursor:pointer;}
+  .tile b{font-size:17px;color:var(--navy);} .tile .muted{line-height:1.45;} .tile small{margin-top:auto;}
+  .tile:hover{border-color:var(--accent);} .tile.on{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);}
+  .pick-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;}
+  .pick-head h2{margin:0;}
+  .sit-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px;}
+  .sit-pills button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:600 14px inherit;font-family:inherit;color:var(--ink);cursor:pointer;}
+  .sit-pills button.on{border-color:var(--navy);background:var(--navy);color:#fff;}
+  .sit-src{margin:8px 0 6px;}
+  .pick-list{list-style:none;margin:0;padding:0;}
+  .pick-sec{font-size:14px;color:var(--navy);margin:14px 0 2px;font-weight:700;} .pick-sec .muted{font-weight:400;margin-left:6px;}
+  .pick-row{display:grid;grid-template-columns:22px 3.4em minmax(0,1fr) auto;gap:2px 10px;align-items:start;padding:9px 4px;border-top:1px solid #edf0f5;}
+  .pick-row input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--navy);cursor:pointer;}
+  .pick-row .no{font-weight:700;color:var(--navy);cursor:pointer;} .pick-row .nm{cursor:pointer;} .pick-row .nm b{font-weight:600;}
+  .pick-row .sub{display:block;} .pick-row .nm .badge{white-space:normal;} /* 긴 '해당할 때' 표시는 좁은 폭에서 줄바꿈 */ .pick-row .act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center;max-width:300px;}
+  .pick-row .act .nofill{flex-basis:100%;text-align:right;}
+  .pick-foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
+  .pick-foot .go{margin-left:auto;}
+  .pick-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:10px 0 4px;}
+  #s2.brief .more{display:none!important;} /* 근거·설명은 '근거·설명 보기'를 눌렀을 때만 */
+  .work{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start;}
+  .work-side{padding:12px;} .work-side .side-h{margin:12px 4px 4px;}
+  .wlist{display:flex;flex-direction:column;gap:2px;}
+  .wbtn{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:0 6px;width:100%;text-align:left;border:none;background:none;border-radius:8px;padding:7px 8px;font-family:inherit;font-size:14px;line-height:1.45;color:var(--ink);cursor:pointer;}
+  .wbtn:hover{background:#f3f6fb;} .wbtn.on{background:var(--navy-light);font-weight:700;}
+  .wbtn .no{font-weight:700;color:var(--navy);} .wbtn .badge{grid-column:2;justify-self:start;margin:2px 0 0;white-space:normal;} .wbtn > span{min-width:0;overflow-wrap:anywhere;}
+  .work-side .zip{width:100%;justify-content:center;margin-top:12px;}
+  .work-main{min-width:0;} .work-main > .card{margin-bottom:14px;}
+  .fill-side h2{margin-bottom:8px;} details.howto{margin-top:12px;} details.howto summary{cursor:pointer;color:var(--navy);font-size:14px;font-weight:600;} details.howto p{margin:6px 0 0;}
+  .paper-h{margin:4px 0 8px;} .paper-h .muted{font-weight:400;margin-left:6px;}
+  details.help summary{cursor:pointer;list-style:none;} details.help summary::-webkit-details-marker{display:none;} details.help summary h2{display:inline-block;margin:0;} details.help[open] summary h2{margin-bottom:8px;}
+  .common-box{background:#f8fafd;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px;}
+  /* 값 칸 격자: 칸 너비는 두 가지(보통 = 한 줄에 3칸·2칸·1칸, 넓은 칸 = 한 줄 전체). 칸이 놓인 자리 폭에 맞춰 바뀜 */
+  .fields-wrap{container-type:inline-size;}
+  .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px;align-items:start;}
+  .fields > .f-item{grid-column:auto;min-width:0;} .fields > .f-wide,.fields > .fgroup{grid-column:1/-1;}
+  @container (max-width:719px){ .fields{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @container (max-width:439px){ .fields{grid-template-columns:minmax(0,1fr);} }
+  .fields .fgroup{margin:6px 0 -4px;}
+  .fields > .fgroup:first-child{margin-top:0;}
+  .fields label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);font-weight:600;}
+  .fields label .fl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;} /* 이름표는 한 줄: '저장됨' 표시도 같은 줄 */
+  .fields label .sv{font-weight:400;font-size:11px;color:var(--good);}
+  .fields label .sv.own{color:#6b2c86;} .fields label .sv.warn{color:#a2342b;}
+  .fields label small.goes{font-weight:400;font-size:12px;color:#7a8597;}
+  .xls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px;}
+  .drop{flex:1;min-width:240px;border:2px dashed #b9cbe4;border-radius:10px;padding:12px 14px;background:#f8fbff;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .drop.over{border-color:var(--accent);background:#eaf2fd;color:var(--navy);}
+  .drop:focus{outline:none;border-color:var(--accent);}
+  .apply-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px;}
+  .xls-list{margin:4px 0;padding-left:18px;} .xls-list li{margin:1px 0;}
+  .b-left{background:#fdf1e4;color:#9a4f00;} .b-done{background:#e7f4ed;color:var(--good);} .b-body{background:#eef1f5;color:#4b5563;}
+  label.pick{cursor:pointer;} label.pick input{width:16px;height:16px;vertical-align:-2px;accent-color:var(--navy);}
+  details.own{margin-top:14px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fbfcfe;}
+  details.own summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:14px;}
+  h3.side-h{font-size:14px;color:var(--navy);margin:14px 0 6px;}
+  /* 전체 목록 */
+  table.list{width:100%;border-collapse:collapse;font-size:14px;}
+  table.list th,table.list td{border-bottom:1px solid #edf0f5;padding:9px 8px;text-align:left;vertical-align:top;}
+  table.list th{background:#f6f8fb;color:var(--navy);font-size:13px;white-space:nowrap;}
+  table.list td.no{white-space:nowrap;font-weight:700;color:var(--navy);}
+  table.list td.act{white-space:nowrap;text-align:right;width:1%;}
+  table.list td.act .nofill{display:block;white-space:normal;width:max-content;max-width:16em;margin:4px 0 0 auto;text-align:left;}
+  table.list td:nth-child(2){min-width:13em;} /* 서식 이름이 먼저 읽히게 너무 좁아지지 않게 */
+  h3.ch{font-size:15px;color:var(--navy);margin:18px 0 6px;}
+  /* 찾기 */
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;}
+  .chips button{border:1px solid #cfe0f5;background:#eef4fc;color:#1f3d66;border-radius:999px;padding:6px 12px;font:600 13px inherit;font-family:inherit;cursor:pointer;}
+  .res{padding:12px 0;border-top:1px solid #edf0f5;}
+  .res .path{font-size:13px;color:var(--muted);} .res .ttl{font-weight:700;color:var(--navy);font-size:15px;}
+  .res .ex{margin:4px 0;font-size:14px;} .res .ex.none{color:var(--muted);font-style:italic;}
+  .res .pg{font-size:13px;font-weight:700;color:#1f4f99;}
+  .res .rel{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;}
+  mark{background:#fff0a8;padding:0 1px;}
+  /* 채우기 */
+  .fill-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;}
+  .fill-bar .ttl{font-weight:800;color:var(--navy);font-size:16px;margin-right:auto;}
+  .paper-scroll{overflow:auto;background:#e9edf3;border-radius:12px;padding:18px;}
+  .paper-zoom{transform-origin:top left;}
+  .hx-paper{background:#fff;margin:0 auto;box-shadow:0 2px 10px rgba(0,0,0,.12);color:#000;font-family:"함초롬바탕","HCR Batang","Batang","바탕",serif;line-height:1.6;}
+  .hx-p{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;min-height:1em;}
+  .hx-edit{outline:none;border-radius:2px;}
+  .hx-edit:hover{background:#eef4fc;box-shadow:0 0 0 1px #cfe0f5;}
+  .hx-edit:focus{background:#fffbe6;box-shadow:0 0 0 2px #f0c94d;}
+  .hx-edit.hx-empty{display:inline-block;min-width:2em;min-height:1.1em;}
+  .hx-edit.hx-field{min-width:4em;background:#f1f6fd;box-shadow:inset 0 -1px 0 #c9d9ef;}
+  .hx-ph{background:#fff3b0;border-radius:2px;cursor:text;}
+  table.hx-tbl{border-collapse:collapse;table-layout:fixed;}
+  table.hx-tbl td{overflow:hidden;}
+  .hx-pagebreak{border-top:2px dashed #b9c4d6;margin:18px -40px;position:relative;height:0;}
+  .hx-pagebreak span{position:absolute;right:44px;top:-11px;background:#fff;color:#8a96aa;font:12px "맑은 고딕",sans-serif;padding:0 6px;}
+  .hx-rowbar{display:flex;gap:6px;margin:4px 0 8px;font-family:"맑은 고딕",sans-serif;}
+  .hx-rowbar button{border:1px dashed var(--accent);background:#f3f7fd;color:var(--accent);border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;}
+  .hx-growbar{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:6px;display:flex;gap:3px;z-index:2;font-family:"맑은 고딕",sans-serif;}
+  .hx-growbar button{width:24px;height:24px;border-radius:50%;border:1px solid var(--accent);background:#fff;color:var(--accent);font-size:14px;line-height:20px;padding:0;cursor:pointer;box-shadow:0 1px 3px rgba(30,58,95,.18);}
+  .hx-growbar button.hx-del{border-color:#c0392b;color:#c0392b;}
+  .hx-growbar button:hover{background:var(--accent);color:#fff;} .hx-growbar button.hx-del:hover{background:#c0392b;}
+  .hx-chk{cursor:pointer;border-radius:2px;outline:1px dashed #9fb7d8;outline-offset:1px;}
+  .hx-chk:hover{background:#e3eefc;} .hx-chk.on{color:var(--navy);font-weight:700;}
+  .hx-note{display:inline-block;margin-left:6px;padding:0 5px;border-radius:8px;background:#fdecea;color:#a2342b;font:600 10px/15px "맑은 고딕",sans-serif;vertical-align:middle;text-indent:0;white-space:nowrap;}
+  table.hx-tbl td{position:relative;}
+  table.hx-tbl td .hx-note{position:absolute;right:1px;top:1px;margin:0;opacity:.92;z-index:1;}
+  .hx-pic img{display:block;}
+  .hide{display:none!important;}
+  footer.credit{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 24px;}
+  .help ol{margin:6px 0 0;padding-left:20px;} .help li{margin:3px 0;}
+  @media (max-width:560px){ .src-line .src-w{display:none;} .src-line .src-n{display:inline;} } /* 좁은 화면: 위 안내는 두 줄 안으로, 나머지는 도움말에 */
+  @media (max-width:860px){
+    .work{grid-template-columns:minmax(0,1fr);} .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+    .wlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:2px 6px;} /* 좁은 폭: 고른 서식 목록이 위로, 여러 줄로 */
+    .pick-row{grid-template-columns:22px 3em minmax(0,1fr);} .pick-row .act{grid-column:3;justify-content:flex-start;max-width:none;} .pick-row .act .nofill{text-align:left;}
+    .pick-foot .go{margin-left:0;width:100%;justify-content:center;}
+    ol.flow{gap:6px;} ol.flow button{font-size:14px;}
+    table.list td.act{width:auto;} table.list td.act .nofill{margin-left:0;max-width:none;width:auto;} table.list td:nth-child(2){min-width:0;} table.list td.no{display:inline-block;vertical-align:top;width:3.2em;} table.list td.no + td{display:inline-block;vertical-align:top;width:calc(100% - 3.4em);} /* 좁은 폭: 번호 옆에 이름, 단추는 아래 */
+    header.top{padding:16px 16px 18px;} .wrap{padding:14px 12px 40px;}
+    .contact{position:static;margin-top:10px;}
+    table.list thead{display:none;} table.list tr{display:block;border-bottom:1px solid #edf0f5;padding:6px 0;} table.list td{display:block;border:none;padding:2px 4px;} table.list td.act{text-align:left;}
+    .paper-scroll{padding:8px;}
+  }
+  @media print{
+    @page{size:A4;margin:0;}
+    body{background:#fff;}
+    body > *:not(#printHost){display:none!important;}
+    #printHost{display:block!important;}
+    #printHost .hx-paper{box-shadow:none;margin:0;}
+    .noprint,.hx-rowbar,.hx-pagebreak span{display:none!important;}
+    .hx-pagebreak{border:none;margin:0;break-after:page;}
+    .hx-edit,.hx-ph,.hx-chk{background:none!important;box-shadow:none!important;outline:none!important;font-weight:inherit!important;color:inherit!important;}
+    .hx-edit.hx-empty,.hx-edit.hx-field{background:none!important;box-shadow:none!important;}
+  }
+  #printHost{display:none;}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>업무편람 서식·찾기</h1>
+  <p>전북특별자치도교육청 「2026 학교법인 업무편람」의 부록 서식 83종과 본문 찾기 · 입력한 내용은 이 컴퓨터 브라우저 안에서만 처리돼요</p>
+</header>
+<div class="wrap" id="app">
+  <nav class="mtabs" aria-label="보기 바꾸기">
+    <button type="button" data-view="sit" class="on">업무별 서식</button>
+    <button type="button" data-view="all">장별 전체 목록</button>
+    <button type="button" data-view="find">편람 찾기</button>
+  </nav>
+  <p class="muted src-line"><span class="src-w">출처: 「2026 학교법인 업무편람」(전북특별자치도교육청) · 입력한 내용은 이 브라우저 안에서만 처리(외부로 안 보냄) · 임원 이름·날짜·서식에 직접 쓴 글은 저장 안 돼 닫으면 사라져요 · 시험 중(BETA)인 메뉴라 제출 전 원문과 최신 서식(법제처) 확인, 이상한 점은 위 문의·건의로</span><span class="src-n">시험 중 메뉴 · 입력한 내용은 외부로 안 보냄 · 직접 쓴 글은 닫으면 사라져요</span></p>
+
+  <!-- 이름 찾기 (1단계·전체 목록 공통) -->
+  <div class="card search-card" id="nameBox">
+    <input type="search" id="nameQ" placeholder="서식 이름이나 번호로 찾기 (예: 사임서, 4-1, 정관)" aria-label="서식 이름 찾기">
+    <div id="nameRes" class="name-res hide"></div>
+  </div>
+
+  <section id="v-sit">
+    <ol class="flow" id="flowSteps" aria-label="단계"></ol>
+    <div id="s1"></div>
+    <div id="s2" class="card hide"></div>
+    <div id="s3" class="work hide">
+      <nav class="card work-side" id="workSide" aria-label="고른 서식"></nav>
+      <div class="work-main">
+        <div class="card" id="commonPane"></div>
+        <div id="plainPane" class="card hide"></div>
+        <div id="formPane" class="hide">
+          <div class="fill-bar noprint">
+            <span class="ttl" id="fillTitle"></span>
+            <button type="button" class="btn btn-primary" id="fillSave">이 서식 받기(한글 파일)</button>
+            <button type="button" class="btn btn-ghost" id="fillPrint">인쇄 / PDF</button>
+            <button type="button" class="btn btn-line" id="fillBlank">빈 서식 받기</button>
+            <button type="button" class="btn btn-danger btn-sm" id="fillReset">고친 내용 지우기</button>
+          </div>
+          <p class="notice" id="exWarn" role="status" hidden></p>
+          <div id="fillNotice"></div>
+          <div class="card fill-side">
+            <h2 id="fillSideTitle">이 서식에 더 쓸 것</h2>
+            <div id="fillFields"></div>
+            <details class="howto"><summary>서식 위에서 바로 고치는 방법</summary>
+              <p class="muted">서식 안 글자를 바로 눌러 고치면 돼요. <span class="hx-ph">노란 칸</span>은 예시 글이라 누르면 통째로 골라져 바로 덮어써요. <span class="hx-edit hx-field" style="display:inline">파란 칸</span>은 비어 있는 입력칸이에요. <span class="hx-note" style="margin:0">저장 안 됨</span> 표시가 있는 칸(주민등록번호·계좌번호 등)은 내려받는 한글 파일에만 들어가요. 줄을 바꾸면(Enter) 한글 파일에서도 새 줄이 돼요. □·[ ]는 눌러서 표시하고, 표 오른쪽의 ＋ 단추로 줄을 늘려요.</p>
+            </details>
+          </div>
+          <p class="notice" id="tallWarn" hidden>글이 길어 표 한 칸이 한 쪽보다 길어졌어요. 한글에서는 한 칸이 다음 쪽으로 넘어가지 않아 아래가 잘려 보일 수 있습니다. 글을 줄이거나 붙임 문서로 나눠 주세요.</p>
+          <h3 class="side-h paper-h">원본 모양 <span class="muted">서식 위를 바로 눌러 고칠 수 있어요</span></h3>
+          <div class="paper-scroll"><div class="paper-zoom" id="paperZoom"><div id="paperHost"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-all" class="hide">
+    <div class="card"><h2>장별 전체 목록 (83종)</h2>
+      <p class="muted lead">법정 서식은 법령에 정해진 서식, 예시 서식은 편람이 보여 주는 보기예요. 예시 서식은 사안에 맞게 고쳐 써요.</p>
+      <div id="allList"></div></div>
+  </section>
+
+  <section id="v-find" class="hide">
+    <!-- 찾기 칸: 상황별·장별의 이름 찾기 칸과 같은 자리 -->
+    <div class="card search-card">
+      <form id="findForm" class="find-form"><input type="search" id="findQ" placeholder="궁금한 말을 넣으세요 (예: 수익용기본재산, 겸직, 회의록)"><button class="btn btn-primary" type="submit">찾기</button></form>
+      <div class="chips" id="chips" aria-label="자주 찾는 상황"></div>
+    </div>
+    <div class="card">
+      <h2>편람 찾기</h2>
+      <p class="notice blue">여기 나오는 글은 <b>편람 발췌</b>예요. 정확한 내용은 편람 원문과 최신 법령을 확인하세요. 찾는 말은 외부로 보내지 않아요.</p>
+      <div id="findRes" class="find-res"></div>
+      <p class="muted src-note">출처: 전북특별자치도교육청 「2026 학교법인 업무편람」 본문. 쪽은 편람에 인쇄된 쪽이고, 괄호 안은 PDF 파일의 쪽이에요.</p>
+    </div>
+  </section>
+
+
+  <details class="card help" id="help">
+    <summary><h2>도움말 — 사용 방법</h2> <span class="muted">눌러서 펼치기</span></summary>
+    <ol>
+      <li><b>1. 업무 고르기</b>에서 하려는 일(임원·이사회·정관·기본재산…)을 누르세요.</li>
+      <li><b>2. 서식 고르기</b>에서 상황을 고르면 그 상황의 서식만 나와요. 필요한 서식에 체크하고(<b>모두 고르기</b>도 돼요) <b>고른 서식 N종 쓰기</b>를 누르세요. 위쪽 단계 표시를 누르면 앞 단계로 돌아가요. 쓴 내용과 고른 서식은 단계·업무를 오가도 남아 있어요.</li>
+      <li><b>3. 쓰고 받기</b>에서 왼쪽 <b>공통 내용</b>(법인 이름·임원 이름·날짜처럼 여러 서식에 같이 들어가는 값)을 한 번 넣고 <b>고른 서식에 넣기</b>를 누르세요. 공통 내용은 <b>엑셀</b>로도 올릴 수 있어요(공통 내용 양식 받기 → 값 칸에 써서 끌어다 놓기 또는 파일 고르기).</li>
+      <li>왼쪽 목록에서 서식을 누르면 그 서식에만 더 쓸 칸과 원본 모양이 나와요. <span class="badge b-left">더 쓸 칸 N</span>은 아직 비어 있는 칸 수예요. 원본 한글 서식의 글꼴·칸·선은 그대로 두고 글자만 넣어요.</li>
+      <li>□·[ ] 칸은 눌러서 표시해요. 줄이 모자라면 표 오른쪽 <b>＋</b> 단추로 같은 모양 줄을 늘리고, <b>－</b>로 늘린 줄을 지워요. <b>이 서식 받기</b>는 지금 서식 하나를, <b>고른 서식 모두 받기</b>는 고른 서식을 한 번에 받아요. <b>빈 서식 받기</b>는 원본 한글 파일 그대로예요.</li>
+      <li>서식 이름을 알면 첫 화면의 <b>서식 이름 찾기</b>나 <b>장별 전체 목록</b>에서 바로 고를 수 있어요. <b>편람 찾기</b>는 편람 본문에서 제목·짧은 발췌·쪽수를 보여 줘요.</li>
+      <li>법인 이름·주소 같은 <span class="sv" style="color:var(--good);font-weight:700">저장됨</span> 값은 다음에도 쓰도록 이 컴퓨터 브라우저에만 저장돼요. 임원 이름·생년월일·연락처·날짜와 서식에 직접 쓴 글(주민등록번호·계좌번호 포함)은 저장되지 않아 이 화면을 닫으면 사라지니, 다 쓰면 받아 두세요.</li>
+      <li>서식과 설명은 「2026 학교법인 업무편람」(전북특별자치도교육청)에서 가져왔어요. 입력한 내용은 이 브라우저 안에서만 처리하고 외부로 보내지 않아요.</li>
+      <li>업무편람은 시험 중(BETA)인 메뉴예요. 이상한 점은 위쪽 문의·건의로 알려 주세요. <span class="badge b-law">법정</span> 서식은 법령이 바뀌면 달라질 수 있어요. 제출 전에 법제처(law.go.kr)에서 최신 서식을 확인하세요. <span class="badge b-ex">예시</span> 서식은 사안에 맞게 고쳐 써요.</li>
+    </ol>
+  </details>
+</div>
+<div id="printHost"></div>
+<footer class="credit" id="credit">제작자: 정주고등학교 박지은</footer>
+
+<script src="manual/forms-data.js?v=20261231"></script>
+<script src="manual/hwpx-engine.js?v=20261231"></script>
+<script>
+(function () {
+  'use strict';
+  const D = window.MANUAL_FORMS;
+  const FORM = Object.fromEntries(D.forms.map(f => [f.no, f]));
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const inFrame = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+  const isFile = location.protocol === 'file:';
+
+  /* 법인회계Master 안이 아닌 곳(직접 주소)으로 열면 위쪽에 문의·건의 버튼, 아래 크레딧. 안에서 열면 바깥 화면 것을 씀 */
+  if (!inFrame) { const a = document.createElement('a'); a.className = 'contact'; a.href = 'https://open.kakao.com/o/g4Tap2Ri'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '문의·건의 ↗'; $('header.top').appendChild(a); }
+  else $('#credit').classList.add('hide');
+  /* 바깥 화면(iframe)에 높이 알려 주기 — 파일로 열었을 때도 되게 postMessage 사용 */
+  // 문서 높이(scrollHeight)는 iframe 높이보다 작아지지 않아 짧은 화면으로 가도 빈 자리가 남음 → 내용(body) 높이로 알림
+  const postH = () => { if (inFrame) parent.postMessage({ type: 'manual-height', h: Math.ceil(document.body.getBoundingClientRect().height) }, '*'); };
+  new ResizeObserver(postH).observe(document.body);
+  const goParent = (tab, sub) => { if (inFrame) parent.postMessage({ type: 'law-go', tab, sub }, '*'); else alert('법인회계Master 첫 화면에서 이사회 메뉴를 여세요.'); };
+
+  /* ---------- 되풀이 값 ---------- */
+  const STORE_KEY = 'law-manual-common-v1';
+  // 순서·묶음(grp)·너비(wide: 한 줄 전체)는 묶음 ①, 서식 하나 채우기, 묶음 ② 모두 같게 쓴다
+  const FIELD_DEFS = [
+    { key: 'corp', label: '법인 이름', ph: '예: ○○학원 ("학교법인"은 빼고)', store: true, alias: ['법인명', '법인', '학교법인', '법인명칭', '명칭'], grp: 'corp' },
+    { key: 'bizNo', label: '고유번호(사업자등록번호)', ph: '예: 000-00-00000', store: true, alias: ['사업자등록번호', '고유번호', '사업자번호'], grp: 'corp' },
+    { key: 'chair', label: '이사장 이름', ph: '예: 홍길동', store: true, alias: ['이사장', '이사장성명', '대표자', '대표자성명'], grp: 'corp' },
+    { key: 'tel', label: '법인 전화', ph: '예: 063-000-0000', store: true, alias: ['전화', '전화번호', '법인전화', '연락처'], grp: 'corp' },
+    { key: 'fax', label: '법인 전송(팩스)', ph: '예: 063-000-0000', store: true, alias: ['전송(팩스)', '팩스', '전송', '팩스번호'], grp: 'corp' },
+    { key: 'email', label: '담당자 이메일', ph: '예: abc@example.or.kr', alias: ['이메일', '전자우편', '전자우편주소', 'email'], grp: 'corp' },
+    { key: 'home', label: '법인 홈페이지', ph: '예: https://www.example.or.kr', store: true, alias: ['홈페이지', '홈페이지주소', '누리집'], grp: 'corp' },
+    { key: 'zip', label: '법인 우편번호', ph: '예: 54999', store: true, alias: ['우편번호', '우편'], grp: 'corp' },
+    { key: 'addr', label: '법인 주소', ph: '예: 전북특별자치도 ○○시 ○○로 00', store: true, alias: ['주소', '법인소재지', '주사무소소재지', '주사무소'], grp: 'corp', wide: true },
+    { key: 'school', label: '학교 이름', ph: '예: ○○고등학교', store: true, alias: ['학교', '학교명'], grp: 'school' },
+    { key: 'principal', label: '학교장 이름', ph: '예: 홍길동', store: true, alias: ['교장', '교장이름', '학교장'], grp: 'school' },
+    { key: 'staff', label: '담당자 이름', ph: '공문 아래 결재란', alias: ['담당자', '담당자성명'], grp: 'sign' },
+    { key: 'secretary', label: '사무국장 이름', ph: '공문 아래 결재란', alias: ['사무국장', '사무국장성명'], grp: 'sign' },
+    { key: 'officer', label: '임원 이름', ph: '취임·사임하는 사람', alias: ['임원', '임원성명', '성명', '이름'], grp: 'officer' },
+    { key: 'officerBirth', label: '임원 생년월일', ph: '예: 1965년 3월 2일', alias: ['생년월일', '임원생일'], grp: 'officer' },
+    { key: 'officerTel', label: '임원 연락처', ph: '예: 010-0000-0000', alias: ['임원전화', '임원휴대폰', '임원전화번호'], grp: 'officer' },
+    { key: 'officerAddr', label: '임원 주소', ph: '임원 본인 주소', alias: ['임원집주소', '임원현주소'], grp: 'officer', wide: true },
+    { key: 'date', label: '작성 날짜', ph: '예: 2027년 1월 5일', alias: ['작성일', '날짜', '작성일자'], grp: 'meet' },
+    { key: 'noticeDate', label: '이사회 소집 공지일', ph: '예: 2027년 1월 5일', alias: ['공지일', '소집공지일', '소집통지일'], grp: 'meet' },
+    { key: 'meetNo', label: '이사회 회차', ph: '예: 3', alias: ['회차', '제몇회'], grp: 'meet' },
+    { key: 'meetWhen', label: '회의 일시', ph: '예: 2027년 1월 12일(화) 15:00', alias: ['회의일시', '일시', '회의날짜'], grp: 'meet' },
+    { key: 'meetPlace', label: '회의 장소', ph: '예: 학교법인 ○○학원 이사장실', alias: ['회의장소', '장소'], grp: 'meet', wide: true },
+    { key: 'agenda', label: '회의 안건', ph: '예: 임원 선임의 건', alias: ['안건', '회의목적', '회의안건'], grp: 'meet', wide: true },
+    { key: 'propKind', label: '대상 재산 지목(구조)', ph: '예: 대지 / 철근콘크리트조', alias: ['지목', '지목(구조)', '구조'], grp: 'prop' },
+    { key: 'propArea', label: '대상 재산 면적(㎡)', ph: '예: 1,234', alias: ['면적', '면적(㎡)', '면적㎡'], grp: 'prop' },
+    { key: 'propAddr', label: '대상 재산 소재지', ph: '예: ○○시 ○○동 000번지', alias: ['재산소재지', '소재지', '대상재산소재지'], grp: 'prop', wide: true },
+    { key: 'taxYear', label: '사업연도', ph: '예: 2026.1.1.~2026.12.31.', alias: ['사업년도', '회계연도'], grp: 'tax' }
+  ];
+  const FIELD_GROUPS = { corp: '법인', school: '학교', sign: '공문 결재란', officer: '임원', meet: '날짜·이사회', prop: '대상 재산', tax: '세무' };
+  const vals = {};
+  try { Object.assign(vals, JSON.parse(localStorage.getItem(STORE_KEY) || '{}')); } catch (e) {}
+  const saveStore = () => { const o = {}; FIELD_DEFS.filter(f => f.store && vals[f.key]).forEach(f => o[f.key] = vals[f.key]); try { if (Object.keys(o).length) localStorage.setItem(STORE_KEY, JSON.stringify(o)); else localStorage.removeItem(STORE_KEY); } catch (e) {} };
+  const cleanVals = () => { const v = Object.assign({}, vals); if (v.corp) v.corp = v.corp.replace(/^\s*학교법인\s*/, '').trim(); return v; };
+
+  /* ---------- 채우기 규칙 (원본 글자 안의 예시 자리 → 넣은 값) ---------- */
+  const g1 = (v, m, a) => a + v;
+  const BASE = [
+    { key: 'chair', re: /(이사장\s*)○\s*○\s*○/g, to: g1 },
+    { key: 'corp', re: /○○학원/g, to: '{v}' },
+    { key: 'school', re: /○○○학교|○○고등학교|○○중학교/g, to: '{v}' },
+    { key: 'zip', re: /^○○○○○$/, to: '{v}' },
+    { key: 'addr', re: /전북특별자치도 ○○시 ○○로 ○○/, to: '{v}' },
+    { key: 'home', re: /https:\/\/www\.○○○○\.or\.kr/, to: '{v}' },
+    { key: 'tel', re: /063-000-0000/, to: '{v}', nth: 1 },
+    { key: 'fax', re: /063-000-0000/, to: '{v}', nth: 2 },
+    { key: 'email', re: /○○○@○○○○\.or\.kr/, to: '{v}' }
+  ];
+  const DATE_LINE = { key: 'date', re: /^(\s*)년\s+월\s+일\s*$/, to: g1 };
+  const DATE_LAST = { key: 'date', re: /^(\s*)년\s+월\s+일\s*$/, to: g1, nth: -1 }; // 맨 아래 작성일 한 곳만
+  // 서식별 규칙. off = 이 서식에서는 뜻이 달라 쓰지 않는 공통 값(예: 이력서의 자택 전화, 출신 학교)
+  const CONTACT = ['zip', 'addr', 'home', 'tel', 'fax', 'email'];
+  const sp1 = (v, m, a) => a + ' ' + v;
+  // 임원 본인이 쓰는 줄(성명 : / 생년월일 : / 주소 :) — 여러 run 으로 나뉜 줄도 있어 문단 전체에 건다
+  const OFFICER_P = [
+    { key: 'officer', re: /^(\s*성\s*명\s*:)\s*$/, to: sp1 },
+    { key: 'officer', re: /^(\s*성\s*명\s*:)\s*(\(서명\)\s*)$/, to: (v, m, a, c) => a + ' ' + v + '      ' + c },
+    { key: 'officer', re: /((?:동의인|승낙인)\s*:\s*)○\s*○\s*○/, to: g1 },
+    { key: 'officerBirth', re: /^(\s*생\s*년\s*월\s*일\s*:)\s*$/, to: sp1 },
+    { key: 'officerAddr', re: /^(\s*(?:현\s*)?주\s*소\s*:)\s*$/, to: sp1 }
+  ];
+  const FORM_RULES = {
+    '4-3': { paraRules: OFFICER_P, rules: [DATE_LINE], noDate: true },
+    '4-10': { paraRules: OFFICER_P, rules: [DATE_LINE], noDate: true },
+    '4-6': { paraRules: OFFICER_P }, '2-9': { paraRules: OFFICER_P }, '2-7': { paraRules: OFFICER_P },
+    '4-12': { paraRules: OFFICER_P.concat([{ key: 'officerTel', re: /^(\s*전화번호:)\s*$/, to: sp1, nth: 1 }]),
+      rules: [{ key: 'officer', re: /(대상자\(본인\)\s+성\s+명:)\s+$/, to: (v, m, a) => a + ' ' + v + '        ' }] },
+    '4-11': { rules: [
+      { key: 'meetNo', re: /제○○회/, to: '제{v}회' },
+      { key: 'meetWhen', re: /(회의 일시:\s*).*/, to: g1 },
+      { key: 'meetPlace', re: /(회의 장소:\s*).*/, to: g1 },
+      { key: 'agenda', re: /(회의 목적\(안건\):\s*).*/, to: g1 },
+      { key: 'noticeDate', re: /(공지일:\s*)0000년 00월 00일/, to: g1 },
+      { key: 'noticeDate', re: /^0000년 00월 00일$/, to: '{v}' }], noDate: true },
+    // 이사회 회의록: 통지일·일시·장소·회차(앞 회의 회의록 낭독의 회차는 다른 값이라 두 곳만)·의장 이름
+    '4-7': { rules: [{ key: 'chair', re: /(의장\(이사장 )000\)/g, to: (v, m, a) => a + v + ')' }],
+      paraRules: [
+        { key: 'noticeDate', re: /(회의소집\s?(?:통지|공지)일 : )0000년 00월 00일/, to: g1 },
+        { key: 'meetWhen', re: /(회의일시 : )0000년 00월 00일\s*\(00 : 00 ~ 00 : 00\)/, to: g1 },
+        { key: 'meetPlace', re: /(회의장소 :\s*).*$/, to: g1 },
+        { key: 'meetNo', re: /(오늘 본 법인 |지금부터 )제00회/g, to: (v, m, a) => a + '제' + v + '회' }] },
+    // 임원 이력서: 예시 이름·주소·휴대폰 자리
+    '4-5': { off: ['tel', 'fax', 'school'], rules: [
+      { key: 'officer', re: /^(\s*)홍길동$/, to: g1 }, { key: 'officer', re: /(성\s*명:\s*)홍길동/, to: g1 },
+      { key: 'officerAddr', re: /^\s*\(12311\) 전주시 00로 000, 000동 000호$/, to: ' {v}' },
+      { key: 'officerTel', re: /010-0000-0000/, to: '{v}' }],
+      // 노란 표시만 하는 실제 같은 예시(값을 넣지는 않음): 학력·경력·자격 예시 줄
+      ex: [/홍길동/, /\(12311\) 전주시/, /\d{4}\.\d{2}\.\d{2}\.(?:\s*~\s*\d{4}\.\d{2}\.\d{2}\.)?/, /^\s*(?:교수|공인중개사|산업인력공단|학사|석사)\s*$/] },
+    // 예시 공문(처분결과·차입) 안의 실제 같은 예시 값: 노란 표시만
+    '6-3': { ex: [/^\s*6개월\s*$/] },
+    '6-4': { ex: [/^\s*100\s*$/, /\d층 \d+㎡/, /^\s*(?:철근|콘크리트|특별|교실)\s*$/] },
+    '6-5': { ex: [/2000년/] },
+    '6-6': { ex: [/5년거치 5년상환/, /201(?=\s*$)/] },
+    '2-1': { rules: [{ key: 'corp', re: /학교법인\s{3,}학원/, to: '학교법인 {v}' }] },
+    '6-12': { rules: [{ key: 'school', re: /○○학교(?=장)/, to: '{v}' }] }, // 아래 서명 줄 '○○학교장'
+    '1-1': { noDate: true }, '1-2': { noDate: true }, // 대장의 날짜 칸은 작성일이 아님
+    // 법인이 아닌 곳이 보내는 공문: 아래 연락처 칸은 보내는 곳(추천위원회·관할청) 것이라 법인 값을 넣지 않음
+    '4-9': { off: CONTACT }, '5-1': { off: CONTACT }
+  };
+  /* 칸 이름 옆 빈칸에 넣는 값. lab 은 빈칸·①번호·: 를 뺀 칸 이름. nth = 그 서식에서 몇 번째 칸만(합병 신청서의 다른 법인 등) */
+  const FOOT = ['3-1', '4-1', '4-8', '6-1', '6-2', '6-3', '6-4', '6-5', '6-6', '6-7', '6-8', '6-9', '6-10']; // 법인이 보내는 공문 아래 결재란
+  const TAX = ['7-1', '7-2', '7-3', '7-4', '7-5', '7-6', '7-7', '7-8', '7-9', '7-10', '7-11', '7-12', '7-13', '7-14', '7-15', '7-16', '7-17', '7-19', '7-20'];
+  const SLOT_DEFS = [
+    { key: 'corp', lab: /^(명칭|법인명|공익법인명|공익법인등명칭)$/, to: '학교법인 {v}', forms: ['2-14', '2-16', '2-18', '2-23', '2-24', '2-25'].concat(TAX), nth: { '2-16': 1, '7-17': 1 } },
+    { key: 'school', lab: /^(명칭|학교명)$/, forms: ['2-15', '6-12'] },
+    { key: 'addr', lab: /^(주사무소소재지|소재지)$/, forms: ['2-1', '2-14', '2-16', '2-18', '2-24', '2-25', '7-1', '7-9', '7-16', '7-17'], nth: { '2-16': 1 } },
+    { key: 'chair', lab: /^(이사장성명|대표자성명|대표자)$/, forms: ['2-14', '2-16', '2-18', '2-23', '7-1', '7-9', '7-16', '7-17'], nth: { '2-16': 1 } },
+    { key: 'chair', lab: /^이사장$/, forms: FOOT.concat(['2-8', '2-11']) },
+    { key: 'staff', lab: /^담당자$/, forms: FOOT },
+    { key: 'secretary', lab: /^사무국장$/, forms: FOOT },
+    { key: 'tel', lab: /^전화번호$/, forms: ['2-1', '2-18', '7-1', '7-9'], nth: { '2-1': 1, '2-18': 1 } },
+    { key: 'email', lab: /^전자우편주소$/, forms: ['7-1', '7-17'] },
+    { key: 'home', lab: /^홈페이지주소$/, forms: ['7-17'] },
+    { key: 'bizNo', lab: /^사업자등록번호(\(고유번호\))?$/, forms: TAX },
+    { key: 'taxYear', lab: /^사업연도$/, forms: TAX },
+    { key: 'principal', lab: /^학교장성명$/, forms: ['6-12'] },
+    { key: 'propAddr', lab: /^소재지$/, forms: ['6-11', '6-12'] },
+    { key: 'propKind', lab: /^지목\(구조\)$/, forms: ['6-11', '6-12'] },
+    { key: 'propArea', lab: /^면적\(㎡\)$/, forms: ['6-11', '6-12'] },
+    { key: 'officer', lab: /^(\d\.)?성명$/, forms: ['2-5', '2-6'] },
+    { key: 'officerBirth', lab: /^(\d\.)?생년월일$/, forms: ['2-5', '4-5'] },
+    { key: 'officerAddr', lab: /^(\d\.)?(현)?주소$/, forms: ['2-5', '2-6'] }
+  ];
+  const FILL_CFG = {};
+  D.forms.forEach(f => {
+    if (!f.fill) return; const x = FORM_RULES[f.no] || {};
+    FILL_CFG[f.no] = { rules: (x.rules || []).concat(BASE.filter(r => !(x.off || []).includes(r.key)), x.noDate ? [] : [DATE_LAST]), paraRules: x.paraRules || [], grow: f.grow || [], ex: x.ex || [],
+      slots: SLOT_DEFS.filter(d => d.forms.includes(f.no)).map(d => ({ key: d.key, lab: d.lab, to: d.to, nth: d.nth && d.nth[f.no] })) };
+  });
+  const usedKeys = {}; // 서식 번호 → 실제로 그 서식에 자리가 있는 값 이름
+  const fieldsOf = no => { const ks = usedKeys[no] || new Set(FILL_CFG[no].rules.map(r => r.key)); return FIELD_DEFS.filter(f => ks.has(f.key)); };
+
+  /* ---------- 공통 ---------- */
+  const fileName = (f, tag) => `서식 ${f.no} ${f.name.replace(/[\\/:*?"<>|]/g, '')}${tag ? '(' + tag + ')' : ''}.hwpx`;
+  const download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); };
+  const blankHref = no => 'manual/forms/' + no + '.hwpx';
+  // 2단계 목록용 짧은 표시: 채우기 표시 대신 '받기만'만, '해당할 때'·'…가 씀'은 짧게(전체 글은 마우스를 올리면 보임), 소제목과 같은 말은 빼기
+  const WHEN_SHORT = { '겸직허가가 필요한 사람(해당자)': '겸직자만', '교육용기본재산일 때': '교육용 재산만', '교육용 기본재산일 때': '교육용 재산만', '필요한 경우': '필요할 때만' };
+  const WHO_SHORT = w => w.replace(/^개방이사추천위원회$/, '추천위원회').replace(/\(.*\)$/, '');
+  function pickBadges(f, it, sec) {
+    let s = f.kind === '법정' ? '<span class="badge b-law">법정</span>' : '<span class="badge b-ex">예시</span>';
+    if (!f.fill) s += '<span class="badge b-ex">받기만</span>';
+    const core = it.when ? it.when.replace(/\s/g, '').slice(0, 4) : '';
+    if (it.when && !(sec && sec[0].replace(/\s/g, '').includes(core))) s += `<span class="badge b-when" title="해당할 때: ${esc(it.when)}">${esc(WHEN_SHORT[it.when] || it.when)}</span>`;
+    if (it.writer) s += `<span class="badge b-who" title="${esc(it.writer)}가 씀">${esc(WHO_SHORT(it.writer))} 작성</span>`;
+    return s;
+  }
+  function badges(f, it) {
+    let s = f.kind === '법정' ? '<span class="badge b-law">법정</span>' : '<span class="badge b-ex">예시</span>';
+    if (f.fill) s += '<span class="badge b-fill">채우기</span>';
+    if (it && it.when) s += `<span class="badge b-when">해당할 때: ${esc(it.when)}</span>`;
+    if (it && it.writer) s += `<span class="badge b-who">${esc(it.writer)}가 씀</span>`.replace('가가', '가').replace(/(청|자|회)가 씀/, '$1가 씀');
+    return s;
+  }
+  function actions(f) {
+    let s = '';
+    if (f.fill) s += `<button type="button" class="btn btn-primary btn-sm" data-fill="${f.no}">채우기</button>`;
+    s += `<a class="btn btn-line btn-sm" href="${blankHref(f.no)}" download="${esc(fileName(f))}">빈 서식 받기</a>`;
+    if (f.noFill) s += `<span class="muted nofill">받기만: ${esc(f.noFill)}</span>`;
+    return s;
+  }
+  function relText(f) { return f.relLinks.filter(r => r.pg).map(r => `${f.chTitle.replace(/ㆍ/g, '·')} ${esc(r.title)} <span class="pg">${r.pg}쪽</span>`).join('<br>'); }
+
+  if (inFrame) { $('header.top').classList.add('hide'); document.documentElement.classList.add('in-frame'); }
+
+  /* ---------- 업무 8가지 → 상황(24) → 서식 ---------- */
+  const WORKS = [
+    { id: 'officer', title: '임원', desc: '선임·취임 승인, 사임, 개방이사 추천', sits: ['officer', 'resign', 'open'] },
+    { id: 'board', title: '이사회', desc: '소집 공지, 회의록', sits: ['board'] },
+    { id: 'articles', title: '정관', desc: '정관 변경 보고', sits: ['articles'] },
+    { id: 'prop', title: '기본재산', desc: '처분, 용도변경, 교환, 멸실, 차입·담보, 소송', sits: ['dispose', 'usechange', 'acquire', 'exchange', 'loss', 'loan', 'suit'] },
+    { id: 'tax', title: '세무·공시', desc: '출연재산 보고, 세무확인, 결산 공시, 법인세', sits: ['tax-report', 'tax-check', 'tax-account', 'tax-disclose', 'tax-corp'] },
+    { id: 'seal', title: '직인', desc: '직인대장, 폐기 신고', sits: ['seal'] },
+    { id: 'found', title: '설립·합병·해산', desc: '드물게 쓰는 서식', sits: ['found', 'merge', 'convert', 'dissolve'] },
+    { id: 'cancel', title: '취임승인 취소', desc: '시정요구, 의견 제출, 청문, 임시이사', sits: ['cancel', 'temp'] }
+  ];
+  const WORK = Object.fromEntries(WORKS.map(w => [w.id, w]));
+  // 서식이 많은 상황의 소제목: 편람 본문에 있는 구분만 (쪽은 편람에 인쇄된 쪽)
+  const SECTIONS = {
+    officer: [['개방이사·개방감사 선임 시', ['4-8', '4-9'], '114쪽 구비서류 표'], ['이사회 회의록·소집 공지', ['4-11', '4-7'], '114쪽 구비서류 표'],
+      ['임원 취임대상자 서류', ['4-12', '4-13', '4-3', '4-4', '4-5', '4-6'], '113~114쪽'], ['임원취임 승인신청', ['4-2', '4-1'], '114쪽']],
+    dispose: [['기본재산 처분허가 신청', ['6-11', '6-12', '4-7', '6-2'], '207쪽'], ['처분기일 연기', ['6-9'], '서식 6-9'], ['처분결과 제출', ['6-3', '6-4'], '205·208쪽']],
+    'tax-report': [['보고서', ['7-1'], '270쪽'], ['보고서에 첨부하는 서식', ['7-2', '7-3', '7-4', '7-5', '7-6', '7-7', '7-8'], '270쪽']],
+    'tax-check': [['세무확인서', ['7-9'], '275쪽'], ['세무확인서와 함께 작성하는 서식', ['7-10', '7-11', '7-12', '7-13', '7-14', '7-15'], '275쪽']],
+    found: [['설립허가 신청 구비서류', ['2-1', '2-2', '2-3', '2-4', '2-5', '2-6', '2-7', '2-8', '2-9', '2-10', '2-11', '2-12', '2-13'], '42~43쪽'],
+      ['재산출연 결과 보고', ['2-14'], '42쪽'], ['학교설립계획서(설립허가 신청서와 함께 제출)', ['2-15'], '45쪽']]
+  };
+  const sitOf = id => D.situations.find(x => x.id === id);
+  const workOf = sid => WORKS.find(w => w.sits.includes(sid));
+  const sitShort = s => s.title.replace(/^세무:\s*/, '');
+  const formsOf = sid => sitOf(sid).items.filter(i => i.no).map(i => i.no);
+
+  /* ---------- 보기 바꾸기 + 단계 (브라우저 뒤로 가기도 한 단계씩) ---------- */
+  let view = 'sit';
+  const flow = { step: 1, work: null, sit: null, cur: 'common' };
+  let pickInfo = false; // 2단계 근거·설명(편람 쪽·메모) 보이기
+  const sel = {}; // 상황 id → 고른 서식 번호(Set). 단계·업무를 오가도 남음
+  const selList = sid => { const s = sel[sid]; return s ? formsOf(sid).filter(no => s.has(no)) : []; };
+  const stateNow = () => ({ manual: 1, view, step: flow.step, work: flow.work, sit: flow.sit, cur: flow.cur });
+  const pushState = () => { try { const st = stateNow(); if (JSON.stringify(history.state) !== JSON.stringify(st)) history.pushState(st, ''); } catch (e) {} };
+  function show(v, noPush) {
+    view = v; ['sit', 'all', 'find'].forEach(k => $('#v-' + k).classList.toggle('hide', k !== v));
+    document.querySelectorAll('.mtabs button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+    $('#nameBox').classList.toggle('hide', !(v === 'all' || (v === 'sit' && flow.step === 1)));
+    if (v === 'find') ensureSearch();
+    if (v === 'sit') renderFlow();
+    if (!noPush) pushState();
+    window.scrollTo(0, 0); setTimeout(postH, 50);
+  }
+  document.querySelectorAll('.mtabs button').forEach(b => b.addEventListener('click', () => { if (b.dataset.view === 'sit' && view === 'sit') go(1); else show(b.dataset.view); }));
+  function go(step, o) {
+    o = o || {};
+    if (o.sit) { flow.sit = o.sit; flow.work = workOf(o.sit).id; }
+    else if (o.work && o.work !== flow.work) { flow.work = o.work; flow.sit = WORK[o.work].sits[0]; }
+    if (o.cur) flow.cur = o.cur;
+    if (step >= 2 && !flow.sit) step = 1;
+    if (step === 3 && !selList(flow.sit).length) step = 2;
+    if (step === 3 && flow.cur !== 'common' && !selList(flow.sit).includes(flow.cur)) flow.cur = 'common';
+    if (step === 2 && formsOf(flow.sit).length === 1 && !sel[flow.sit]) sel[flow.sit] = new Set(formsOf(flow.sit)); // 서식 하나뿐인 상황은 미리 체크
+    const moved = step !== flow.step || view !== 'sit';
+    flow.step = step; view = 'sit';
+    ['sit', 'all', 'find'].forEach(k => $('#v-' + k).classList.toggle('hide', k !== 'sit'));
+    document.querySelectorAll('.mtabs button').forEach(b => b.classList.toggle('on', b.dataset.view === 'sit'));
+    $('#nameBox').classList.toggle('hide', step !== 1);
+    renderFlow();
+    if (!o.noPush) pushState();
+    if (moved || o.top) toTop(step === 3 && flow.cur !== 'common' && innerWidth < 860 ? '.work-main' : '#flowSteps');
+    setTimeout(postH, 50);
+  }
+  // 위로: 메뉴 안(iframe)에서는 바깥 화면도 같이 움직이게 scrollIntoView
+  const toTop = sel => { const e = $(sel); if (inFrame && e) e.scrollIntoView({ block: 'start' }); else if (e && sel !== '#flowSteps') e.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0); };
+  addEventListener('popstate', e => {
+    const st = e.state; if (!st || !st.manual) return;
+    flow.work = st.work; flow.sit = st.sit; flow.cur = st.cur || 'common';
+    if (st.view === 'sit') go(st.step, { noPush: true }); else show(st.view, true);
+  });
+
+  function renderFlow() {
+    const n = flow.sit ? selList(flow.sit).length : 0;
+    const lab = [['1. 업무 고르기', flow.work ? WORK[flow.work].title : ''], ['2. 서식 고르기', flow.sit ? sitShort(sitOf(flow.sit)) : ''], ['3. 쓰고 받기', n ? `고른 서식 ${n}종` : '']];
+    $('#flowSteps').innerHTML = lab.map(([t, sub], i) => `<li><button type="button" data-step="${i + 1}" ${flow.step === i + 1 ? 'aria-current="step"' : ''} ${(i === 1 && !flow.sit) || (i === 2 && !n) ? 'disabled' : ''}>${t}<small>${esc(sub)}</small></button></li>`).join('');
+    ['s1', 's2', 's3'].forEach((k, i) => $('#' + k).classList.toggle('hide', flow.step !== i + 1));
+    if (flow.step === 1) renderWorks(); else if (flow.step === 2) renderPick(); else renderWork();
+    setTimeout(postH, 30);
+  }
+  /* 1단계: 업무 고르기 */
+  function renderWorks() {
+    $('#s1').innerHTML = `<h2 class="flow-h">어떤 일을 하시나요?</h2><div class="tiles">${WORKS.map(w => { const nf = new Set(w.sits.flatMap(formsOf)).size; return `<button type="button" class="tile${w.id === flow.work ? ' on' : ''}" data-work="${w.id}"><b>${esc(w.title)}</b><span class="muted">${esc(w.desc)}</span><small class="muted">서식 ${nf}종</small></button>`; }).join('')}</div>`;
+  }
+  /* 2단계: 상황 → 그 상황의 서식만, 체크로 고르기 */
+  function renderPick() {
+    const w = WORK[flow.work], s = sitOf(flow.sit), picked = sel[s.id] || new Set();
+    let h = `<div class="pick-head"><h2>${esc(w.title)}${w.sits.length === 1 ? ' · ' + esc(sitShort(s)) : ''}</h2><button type="button" class="btn btn-ghost btn-sm" data-findsit="${s.id}">편람에서 찾아보기</button></div>`;
+    if (w.sits.length > 1) h += `<div class="sit-pills" role="group" aria-label="상황 고르기">${w.sits.map(id => { const x = sitOf(id); return `<button type="button" data-sit="${id}" class="${id === s.id ? 'on' : ''}" aria-pressed="${id === s.id}">${esc(sitShort(x))}</button>`; }).join('')}</div>`;
+    const n0 = selList(s.id).length;
+    h += `<div class="pick-bar"><button type="button" class="btn btn-ghost btn-sm" data-moreinfo aria-pressed="${pickInfo}">근거·설명 ${pickInfo ? '접기' : '보기'}</button><button type="button" class="btn btn-primary go" data-step="3" id="pickGoTop" ${n0 ? '' : 'disabled'}>고른 서식 <span class="pickN">${n0}</span>종 쓰기 →</button></div>`;
+    h += `<p class="muted sit-src more">근거: ${esc(s.src)}</p><ul class="pick-list">`;
+    const secs = SECTIONS[s.id] || []; let lastSec = null;
+    s.items.forEach(it => {
+      const sec = it.no && secs.find(x => x[1].includes(it.no));
+      if (sec && sec !== lastSec) { h += `<li class="pick-sec">${esc(sec[0])}<span class="muted more">편람 ${esc(sec[2])}</span></li>`; lastSec = sec; }
+      if (it.screen) { h += `<li class="pick-row"><span></span><span class="no">—</span><span class="nm"><b>${esc(it.title)}</b> <span class="badge b-fill">기존 화면</span><span class="muted sub more">${esc(it.note || '')}</span></span><span class="act"><button type="button" class="btn btn-ghost btn-sm" data-screen="${it.screen}">이사회 화면 열기</button></span></li>`; return; }
+      const f = FORM[it.no]; const pg = f.relLinks.filter(r => r.pg).map(r => r.pg + '쪽').join(', ');
+      h += `<li class="pick-row"><input type="checkbox" id="pk-${f.no}" data-pick="${f.no}" ${picked.has(f.no) ? 'checked' : ''}><label class="no" for="pk-${f.no}">${f.no}</label><label class="nm" for="pk-${f.no}"><b>${esc(f.name)}</b> ${pickBadges(f, it, sec)}<span class="muted sub more">${esc(it.note || '')}${it.note && pg ? ' · ' : ''}${pg ? '편람 ' + pg : ''}</span></label>
+        <span class="act"><a class="btn btn-line btn-sm" href="${blankHref(f.no)}" download="${esc(fileName(f))}">빈 서식 받기</a>${f.noFill ? `<span class="muted nofill more">받기만: ${esc(f.noFill)}</span>` : ''}</span></li>`;
+    });
+    const n = selList(s.id).length, all = formsOf(s.id).length;
+    h += `</ul><div class="pick-foot"><button type="button" class="btn btn-line" data-pickall>${n === all ? '모두 빼기' : '모두 고르기'}</button><span class="muted">서식 ${all}종 중 <b id="pickN">${n}</b>종 고름</span><button type="button" class="btn btn-primary go" data-step="3" id="pickGo" ${n ? '' : 'disabled'}>고른 서식 <span id="pickN2">${n}</span>종 쓰기 →</button></div>`;
+    $('#s2').innerHTML = h; $('#s2').classList.toggle('brief', !pickInfo);
+  }
+  // 체크를 바꾸면 목록은 그대로 두고 숫자·단추·단계 표시만 바꿈(누른 자리 유지)
+  const pickCount = () => { const n = selList(flow.sit).length, all = formsOf(flow.sit).length; $('#pickN').textContent = n; $('#pickN2').textContent = n; $('#pickGo').disabled = !n; const gt = $('#pickGoTop'); if (gt) { gt.disabled = !n; gt.querySelector('.pickN').textContent = n; } const pa = $('[data-pickall]'); if (pa) pa.textContent = n === all ? '모두 빼기' : '모두 고르기'; const b3 = $('#flowSteps [data-step="3"]'); if (b3) { b3.disabled = !n; b3.querySelector('small').textContent = n ? `고른 서식 ${n}종` : ''; } };
+  $('#s2').addEventListener('change', e => { const c = e.target.closest('input[data-pick]'); if (!c) return; const s = sel[flow.sit] = sel[flow.sit] || new Set(); if (c.checked) s.add(c.dataset.pick); else s.delete(c.dataset.pick); pickCount(); });
+
+  /* 3단계: 왼쪽 공통 내용 + 고른 서식, 오른쪽 지금 쓰는 것 하나 */
+  const KEYDEF = Object.fromEntries(FIELD_DEFS.map(f => [f.key, f]));
+  const formVals = {}; // 서식 번호 → 이 서식만 바꾼 값(공통 값보다 먼저)
+  const drafts = {};   // 상황 id → 공통 내용에 썼지만 아직 서식에 넣지 않은 값
+  const effVals = no => { const v = Object.assign(cleanVals(), formVals[no] || {}); if (v.corp) v.corp = v.corp.replace(/^\s*학교법인\s*/, '').trim(); return v; };
+  // 고른 서식(고른 것이 없으면 그 상황 서식 전부)에서: 채우는 서식, 값마다 들어가는 서식, 공통 값(서식 2종 이상), 서식에만 있는 값
+  function bundleInfo(id) {
+    const s = sitOf(id); const picked = selList(id); const nos = picked.length ? picked : formsOf(id);
+    const fill = nos.filter(no => FORM[no].fill);
+    const keyForms = {}; fill.forEach(no => fieldsOf(no).forEach(f => (keyForms[f.key] = keyForms[f.key] || []).push(no)));
+    const order = FIELD_DEFS.map(f => f.key).filter(k => keyForms[k]);
+    const common = fill.length === 1 ? order : order.filter(k => keyForms[k].length >= 2);
+    const onlyOf = no => fieldsOf(no).map(f => f.key).filter(k => !common.includes(k));
+    return { s, nos, fill, keyForms, common, onlyOf, ready: fill.every(no => usedKeys[no]) };
+  }
+  const draftVal = (id, k) => { const d = drafts[id] || {}; return k in d ? d[k] : (vals[k] || ''); };
+  const pendingKeys = id => { const d = drafts[id] || {}; return Object.keys(d).filter(k => (d[k] || '') !== (vals[k] || '')); };
+  // 서식마다 남은 칸: 칸 이름 옆 빈칸·'이름 :' 줄 + 그 서식에만 들어가는 값
+  function leftOf(no, info) {
+    const doc = fillDocs[no]; if (!doc) return null; const v = effVals(no);
+    const blanks = doc.remaining(v).length; const only = info.onlyOf(no).filter(k => !v[k]).length;
+    return { left: blanks + only, total: doc.fields.length + info.onlyOf(no).length };
+  }
+  function chipOf(no, info) {
+    const f = FORM[no]; if (!f.fill) return '<span class="badge b-ex">받기만</span>';
+    const r = leftOf(no, info); if (!r) return '';
+    if (!r.total) return '<span class="badge b-body">본문만 고쳐 써요</span>';
+    return r.left ? `<span class="badge b-left">더 쓸 칸 ${r.left}</span>` : '<span class="badge b-done">다 씀</span>';
+  }
+  function renderWork() {
+    const id = flow.sit, info = bundleInfo(id);
+    renderWorkSide();
+    if (!info.ready) Promise.all(info.fill.map(getDoc)).then(() => { if (flow.sit === id && flow.step === 3 && view === 'sit') { renderWorkSide(); if (flow.cur === 'common') renderCommon(); } }).catch(() => {});
+    $('#commonPane').classList.toggle('hide', flow.cur !== 'common');
+    if (flow.cur === 'common') { $('#formPane').classList.add('hide'); $('#plainPane').classList.add('hide'); renderCommon(); }
+    else openForm(flow.cur);
+  }
+  function renderWorkSide() {
+    const id = flow.sit, info = bundleInfo(id), list = selList(id), np = pendingKeys(id).length;
+    $('#workSide').innerHTML = `<button type="button" class="wbtn${flow.cur === 'common' ? ' on' : ''}" data-cur="common"><span class="no">공통</span><span>공통 내용${info.common.length ? ` <span class="muted">${info.common.length}칸</span>` : ''}</span>${np ? `<span class="badge b-left">넣지 않은 값 ${np}</span>` : ''}</button>
+      <div class="muted side-h">고른 서식 ${list.length}종</div>
+      <div class="wlist">${list.map(no => `<button type="button" class="wbtn${flow.cur === no ? ' on' : ''}" data-cur="${no}"><span class="no">${no}</span><span>${esc(FORM[no].name)}</span>${chipOf(no, info)}</button>`).join('')}</div>
+      <button type="button" class="btn btn-primary zip" data-zipsel="${id}">고른 서식 모두 받기 (${list.length}종)</button>
+      <p class="muted after">채운 서식은 한글 파일(.hwpx)로, 받기만 하는 서식은 빈 서식으로 받아요.</p>
+      <button type="button" class="btn btn-line btn-sm" data-step="2">← 서식 더 고르기</button>`;
+  }
+  // 왼쪽 '공통 내용'의 '넣지 않은 값' 표시만 바꿈(목록을 다시 그리면 누르던 단추가 사라짐)
+  const pendBadge = () => { const b = $('#workSide [data-cur="common"]'); if (!b) return; const np = pendingKeys(flow.sit).length; let e = b.querySelector('.badge'); if (!np) { if (e) e.remove(); return; } if (!e) { e = document.createElement('span'); e.className = 'badge b-left'; b.appendChild(e); } e.textContent = `넣지 않은 값 ${np}`; };
+  /* 공통 내용: 한 번 넣기 + 엑셀 올리기 */
+  function renderCommon() {
+    const id = flow.sit, info = bundleInfo(id);
+    let h = `<h2>공통 내용 한 번에 넣기</h2>`;
+    if (!info.fill.length) h += '<p class="muted">고른 서식 중 화면에서 채우는 서식이 없어요. 왼쪽에서 서식을 눌러 빈 서식을 받으세요.</p>';
+    else if (!info.ready) h += '<p class="muted">서식을 살펴보는 중…</p>';
+    else if (!info.common.length) h += `<p class="muted">고른 서식에 함께 들어가는 값이 없어요. 왼쪽에서 서식을 눌러 바로 쓰세요.</p>`;
+    else {
+      h += `<p class="muted lead">${info.fill.length === 1 ? '이 서식에 들어가는 값이에요.' : `고른 서식 중 2종 이상에 똑같이 들어가는 값이에요.`} 값 아래에 들어가는 서식을 적었어요. 화면에 바로 쓰거나 엑셀로 올려요.</p>
+        ${fieldGrid(info.common, k => { const f = KEYDEF[k]; return `<label class="${itemCls(f)}">${fieldLabel(f.label, f.store ? ' <span class="sv">저장됨</span>' : '')}<input type="text" data-draft="${k}" value="${esc(draftVal(id, k))}" placeholder="${esc(f.ph)}"><small class="goes">서식 ${info.keyForms[k].join(', ')}</small></label>`; })}
+        <div class="xls">
+          <button type="button" class="btn btn-line btn-sm" data-xlsform>공통 내용 양식 받기(엑셀)</button>
+          <div class="drop" id="xlsDrop" tabindex="0" role="button" aria-label="엑셀 파일 올리기">엑셀 파일을 여기에 끌어다 놓거나 <label class="btn btn-ghost btn-sm">파일 고르기<input type="file" id="xlsFile" accept=".xlsx,.xls,.csv" hidden></label></div>
+        </div>
+        <p class="muted after">엑셀은 이 브라우저 안에서만 읽고 외부로 보내지 않아요. 주민등록번호·계좌번호는 받지 않아요.</p>
+        <div id="xlsReport"></div>
+        <div class="apply-row"><button type="button" class="btn btn-primary" data-apply>고른 서식에 넣기</button><span class="muted" id="applyState"></span></div>
+        <div class="common-store muted"></div>`;
+    }
+    const first = selList(id)[0];
+    if (first) h += `<div class="apply-row"><button type="button" class="btn btn-line" data-cur="${first}">다음: 서식 ${first} ${esc(FORM[first].name)} →</button></div>`;
+    $('#commonPane').innerHTML = h; bindCommon(id); setTimeout(postH, 30);
+  }
+  function bindCommon(id) {
+    const host = $('#commonPane'); storeNote(host);
+    const st = () => { const n = pendingKeys(id).length; const e = $('#applyState'); if (e) e.textContent = n ? `아직 서식에 넣지 않은 값 ${n}개` : (bundleInfo(id).common.some(k => vals[k]) ? '고른 서식에 들어가 있어요' : ''); };
+    host.querySelectorAll('input[data-draft]').forEach(inp => inp.addEventListener('input', () => { (drafts[id] = drafts[id] || {})[inp.dataset.draft] = inp.value; st(); pendBadge(); }));
+    st();
+    const drop = $('#xlsDrop'), file = $('#xlsFile');
+    if (drop) {
+      ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+      ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, () => drop.classList.remove('over')));
+      drop.addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) readXls(f, id); });
+      drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); file.click(); } });
+      file.addEventListener('change', () => { const f = file.files[0]; if (f) readXls(f, id); file.value = ''; });
+    }
+  }
+  // ①의 값을 모든 서식에 넣기. 서식에서 따로 고친 값이 있으면 물어보고, 그대로 둘 수도 있게
+  function applyDraft(id) {
+    const info = bundleInfo(id); const d = drafts[id] || {}; const keys = Object.keys(d).filter(k => info.common.includes(k));
+    const conf = [];
+    keys.forEach(k => info.keyForms[k].forEach(no => {
+      const own = formVals[no] && k in formVals[no] && formVals[no][k] !== d[k]; const doc = fillDocs[no];
+      if (own || (doc && doc.ownEdit(k))) conf.push({ no, k });
+    }));
+    let over = false;
+    if (conf.length) {
+      const lines = conf.map(c => `· 서식 ${c.no} ${FORM[c.no].name}: ${KEYDEF[c.k].label}`).join('\n');
+      over = confirm(`이 서식들은 따로 고친 값이 있어요.\n${lines}\n\n공통 값으로 바꿀까요?\n[확인] 공통 값으로 바꾸기   [취소] 따로 고친 값 그대로 두기`);
+    }
+    keys.forEach(k => { const v = (d[k] || '').trim(); if (v) vals[k] = v; else delete vals[k]; });
+    if (over) conf.forEach(c => { if (formVals[c.no]) delete formVals[c.no][c.k]; if (fillDocs[c.no]) fillDocs[c.no].clearOwn(c.k); });
+    delete drafts[id]; saveStore();
+    return { n: keys.length, kept: over ? 0 : conf.length };
+  }
+  /* 엑셀 올리기: 양식 그대로·항목 이름이 조금 달라도·날짜 일련번호도 읽음 */
+  const XLS_RE = /\.(xlsx|xls|csv)$/i;
+  const norm = s => String(s == null ? '' : s).replace(/[\s·ㆍ()（）\[\]:：*※]/g, '').toLowerCase();
+  const DATE_KEYS = ['date', 'noticeDate', 'officerBirth', 'meetWhen'];
+  function keyOfName(name) {
+    const n = norm(name); if (!n) return null;
+    const f = FIELD_DEFS.find(f => norm(f.label) === n || f.key.toLowerCase() === n || (f.alias || []).some(a => norm(a) === n));
+    return f ? f.key : null;
+  }
+  function serialText(n, k) {
+    const d = new Date(Math.round((n - 25569) * 86400000)); const frac = n % 1;
+    const hm = () => { const m = Math.round(frac * 1440); return String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+    if (n > 0 && n < 1) return hm();
+    let s = `${d.getUTCFullYear()}년 ${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일`;
+    if (k === 'meetWhen' && frac > 0.0001) s += ' ' + hm();
+    return s;
+  }
+  function cellText(v, k) {
+    if (v == null) return '';
+    if (v instanceof Date) return serialText(v.getTime() / 86400000 + 25569, k);
+    if (typeof v === 'number') return DATE_KEYS.includes(k) && v > 0 && v < 80000 ? serialText(v, k) : String(v);
+    return String(v).trim();
+  }
+  async function readXls(file, id) {
+    const rep = $('#xlsReport'); const say = (cls, html) => { rep.innerHTML = `<div class="notice msg ${cls}">${html}</div>`; setTimeout(postH, 30); };
+    if (!XLS_RE.test(file.name)) return say('', `<b>${esc(file.name)}</b>은(는) 엑셀 파일이 아니에요. 엑셀 파일(.xlsx, .xls, .csv)만 올릴 수 있어요.`);
+    if (file.size > 5 * 1024 * 1024) return say('', '파일이 너무 커요(5MB 넘음). 공통 내용 양식에 써서 올려 주세요.');
+    say('blue', '읽는 중…');
+    let rows;
+    try {
+      await loadScript('lib/xlsx.full.min.js');
+      const wb = XLSX.read(new Uint8Array(await file.arrayBuffer()), { type: 'array' });
+      rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: '' });
+    } catch (e) { return say('', '엑셀 파일을 읽지 못했어요. 파일이 깨졌거나 암호가 걸려 있는지 보고, 공통 내용 양식에 다시 써서 올려 주세요.'); }
+    const info = bundleInfo(id); const got = [], empty = [], other = [], unknown = [], skipped = [];
+    const vertical = rows.filter(r => keyOfName(r[0])).length >= (rows[0] || []).filter(keyOfName).length; // 세로(항목 | 값) 또는 가로(첫 줄 항목, 둘째 줄 값)
+    const pairs = vertical ? rows.map(r => [r[0], r[1]]) : rows.length >= 2 ? rows[0].map((n, i) => [n, rows[1][i]]) : [];
+    const d = drafts[id] = drafts[id] || {};
+    pairs.forEach(([n, v]) => {
+      const name = String(n == null ? '' : n).trim(); if (!name || /^(항목|값)$/.test(name)) return;
+      if (/주민|계좌|외국인등록/.test(name)) { skipped.push(name); return; }
+      const k = keyOfName(name); if (!k) { unknown.push(name); return; }
+      if (!info.common.includes(k)) { other.push(KEYDEF[k].label); return; }
+      const t = cellText(v, k); if (!t) { empty.push(KEYDEF[k].label); return; }
+      d[k] = t; got.push(`${KEYDEF[k].label}: ${t}`);
+    });
+    renderCommon(); renderWorkSide();
+    let h = got.length ? `<b>${got.length}개 항목을 공통 내용 칸에 넣었어요.</b> 확인하고 '고른 서식에 넣기'를 누르세요.<ul class="xls-list">${got.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`
+      : '<b>읽은 항목이 없어요.</b> \'공통 내용 양식 받기\'로 받은 양식의 값 칸에 써서 올려 주세요.';
+    if (empty.length) h += `<div>빈 칸이라 넣지 않음: ${esc(empty.join(', '))}</div>`;
+    if (other.length) h += `<div>고른 서식의 공통 내용이 아니라 넣지 않음: ${esc(other.join(', '))}</div>`;
+    if (unknown.length) h += `<div>무슨 항목인지 몰라 못 읽음: ${esc(unknown.slice(0, 10).join(', '))}${unknown.length > 10 ? ' 외' : ''}</div>`;
+    if (skipped.length) h += `<div>주민등록번호·계좌번호는 받지 않아요: ${esc(skipped.join(', '))}</div>`;
+    const rp = $('#xlsReport'); if (rp) rp.innerHTML = `<div class="notice msg ${got.length ? 'blue' : ''}">${h}</div>`; setTimeout(postH, 30);
+  }
+  async function xlsForm(id) {
+    const info = bundleInfo(id);
+    try { await loadScript('lib/xlsx.full.min.js'); } catch (e) { alert('엑셀 기능을 불러오지 못했어요.'); return; }
+    const aoa = [['항목', '값', '들어가는 서식', '도움말']].concat(info.common.map(k => [KEYDEF[k].label, draftVal(id, k), info.keyForms[k].join(', '), KEYDEF[k].ph]));
+    const ws = XLSX.utils.aoa_to_sheet(aoa); ws['!cols'] = [{ wch: 22 }, { wch: 36 }, { wch: 28 }, { wch: 40 }];
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, '공통 내용');
+    const out = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+    download(new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), `공통 내용 양식 - ${info.s.title.replace(/[\\/:*?"<>|]/g, '')}.xlsx`);
+  }
+
+  /* 값 입력칸 */
+  /* 값 칸: 어디서나 같은 순서(FIELD_DEFS)·같은 이름표·같은 격자. 묶음(법인·학교·임원…)이 둘 이상이면 묶음 이름을 줄 맨 앞에 */
+  const fieldLabel = (text, badge) => `<span class="fl" title="${esc(text)}">${esc(text)}${badge || ''}</span>`;
+  const itemCls = f => 'f-item' + (f && f.wide ? ' f-wide' : '');
+  function fieldGrid(keys, item, tail) {
+    const ks = FIELD_DEFS.map(f => f.key).filter(k => keys.includes(k)); const gs = new Set(ks.map(k => KEYDEF[k].grp));
+    const named = gs.size > 1 || !!tail; let h = '';
+    Object.keys(FIELD_GROUPS).forEach(g => { const in_ = ks.filter(k => KEYDEF[k].grp === g); if (!in_.length) return; if (named) h += `<div class="fgroup muted">${FIELD_GROUPS[g]}</div>`; h += in_.map(item).join(''); });
+    return `<div class="fields-wrap"><div class="fields">${h}${tail || ''}</div></div>`;
+  }
+  // 서식 표의 칸 이름: '명       칭'처럼 글자 사이를 벌린 것은 붙여서 보여 줌(서식 글자는 그대로)
+  const blankLabel = t => { const m = t.trim().match(/^((?:[\u2460-\u2473]|\d+\.)\s*)?(.*)$/); const pre = m[1] ? m[1].trim() + ' ' : ''; const body = m[2]; return pre + (/^([가-힣]\s+)+[가-힣]$/.test(body) ? body.replace(/\s+/g, '') : body.replace(/\s+/g, ' ')); };
+  function storeNote(host) {
+    host.querySelectorAll('.common-store').forEach(n => {
+      n.innerHTML = '<span class="sv" style="color:var(--good);font-weight:700">저장됨</span> 표시 값(법인 이름·이사장·학교·학교장·주소·전화·전송·홈페이지·고유번호)은 다음에도 쓰도록 <b>이 컴퓨터 브라우저에만 저장</b>돼요(서버로 보내지 않음). 임원 이름·생년월일·연락처, 날짜 같은 값은 저장하지 않아요. <button type="button" class="btn btn-line btn-sm" data-clearstore>저장된 값 지우기</button>';
+    });
+  }
+  let rerenderT = null;
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-clearstore]')) {
+      if (!confirm('이 컴퓨터에 저장된 법인 이름·주소 등을 지울까요?')) return;
+      try { localStorage.removeItem(STORE_KEY); } catch (er) {}
+      FIELD_DEFS.forEach(f => { delete vals[f.key]; });
+      if (onForm()) renderPaper(); else if (view === 'sit' && flow.step === 3) renderCommon();
+    }
+    const fb = e.target.closest('[data-fill]'); if (fb) { openFill(fb.dataset.fill); return; }
+    const wk = e.target.closest('[data-work]'); if (wk) { go(2, { work: wk.dataset.work }); return; }
+    const sp = e.target.closest('.sit-pills [data-sit]'); if (sp) { go(2, { sit: sp.dataset.sit }); return; }
+    const stp = e.target.closest('[data-step]'); if (stp && !stp.disabled) { if (+stp.dataset.step === 3 && flow.step === 2) { const info = bundleInfo(flow.sit); flow.cur = info.common.length || !info.ready ? 'common' : selList(flow.sit)[0]; } go(+stp.dataset.step); return; }
+    if (e.target.closest('[data-moreinfo]')) { pickInfo = !pickInfo; renderPick(); setTimeout(postH, 30); return; }
+    if (e.target.closest('[data-pickall]')) { const all = formsOf(flow.sit); const n = selList(flow.sit).length; sel[flow.sit] = new Set(n === all.length ? [] : all); renderPick(); pickCount(); return; }
+    const cu = e.target.closest('[data-cur]'); if (cu) { const to = cu.dataset.cur; if (to !== 'common' && pendingKeys(flow.sit).length) applyDraft(flow.sit); go(3, { cur: to, top: true }); return; }
+    if (e.target.closest('[data-apply]')) { const r = applyDraft(flow.sit); renderCommon(); renderWorkSide(); const st = $('#applyState'); if (st) st.textContent = r.n ? (r.kept ? `넣었어요. 따로 고친 서식 ${r.kept}곳은 그대로 두었어요.` : '고른 서식에 넣었어요.') : '바뀐 값이 없어요.'; return; }
+    if (e.target.closest('[data-xlsform]')) { xlsForm(flow.sit); return; }
+    const zs = e.target.closest('[data-zipsel]'); if (zs) { zipBundle(zs.dataset.zipsel, zs); return; }
+    const sc = e.target.closest('[data-screen]'); if (sc) { goParent('board', sc.dataset.screen); return; }
+    const fs = e.target.closest('[data-findsit]'); if (fs) { const s = D.situations.find(x => x.id === fs.dataset.findsit); show('find'); runFind(s.q, s); $('#findQ').value = s.title; return; }
+    const gs = e.target.closest('[data-gosit]'); if (gs) { e.preventDefault(); go(2, { sit: gs.dataset.gosit, top: true }); return; }
+  });
+
+  /* ---------- 장별 전체 목록 ---------- */
+  function renderAll() {
+    let h = '';
+    Object.entries(D.chapters).forEach(([ch, t]) => {
+      h += `<h3 class="ch">제${ch}장 ${esc(t)}</h3><table class="list"><thead><tr><th>번호</th><th>서식 이름</th><th>근거</th><th>관련 본문</th><th></th></tr></thead><tbody>`;
+      D.forms.filter(f => f.ch === +ch).forEach(f => { h += `<tr><td class="no">${f.no}</td><td>${esc(f.name)} ${badges(f)}</td><td class="muted">${esc(f.basis)}</td><td class="muted">${relText(f)}</td><td class="act">${actions(f)}</td></tr>`; });
+      h += '</tbody></table>';
+    });
+    $('#allList').innerHTML = h;
+  }
+
+  /* ---------- 이름 찾기 ---------- */
+  // 좁은 화면에서는 찾기 칸 안내 글을 짧게(잘리지 않게)
+  const namePh = () => { $('#nameQ').placeholder = matchMedia('(max-width:560px)').matches ? '서식 이름·번호 (예: 사임서, 4-1)' : '서식 이름이나 번호로 찾기 (예: 사임서, 4-1, 정관)'; };
+  namePh(); addEventListener('resize', namePh);
+  $('#nameQ').addEventListener('input', () => {
+    const q = $('#nameQ').value.trim().replace(/\s+/g, ''); const box = $('#nameRes');
+    if (!q) { box.classList.add('hide'); box.innerHTML = ''; setTimeout(postH, 30); return; }
+    const hit = D.forms.filter(f => (f.no + f.name).replace(/[\sㆍ·]/g, '').includes(q.replace(/[ㆍ·]/g, '')));
+    box.classList.remove('hide');
+    box.innerHTML = hit.length ? `<table class="list"><tbody>${hit.map(f => `<tr><td class="no">${f.no}</td><td>${esc(f.name)} ${badges(f)}<div class="muted">상황: ${D.situations.filter(s => s.items.some(i => i.no === f.no)).map(s => `<a href="#" data-gosit="${s.id}" style="color:var(--accent)">${esc(s.title)}</a>`).join(', ')}</div></td><td class="act">${actions(f)}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">맞는 서식이 없어요. 다른 말로 찾아보세요.</p>';
+    setTimeout(postH, 30);
+  });
+  $('#nameRes').addEventListener('click', e => { if (e.target.closest('[data-gosit]')) e.preventDefault(); });
+
+  /* ---------- 묶음 한 번에 받기 ---------- */
+  const fillDocs = {}; // 서식 번호 → 열어 둔 서식(고친 내용 유지)
+  async function zipBundle(id, btn) {
+    const s = sitOf(id); const nos = selList(id);
+    if (!nos.length) { alert('받을 서식을 2단계에서 하나 이상 고르세요.'); return; }
+    if (pendingKeys(id).length) applyDraft(id);
+    const old = btn.textContent; btn.disabled = true; btn.textContent = '만드는 중…';
+    try {
+      const entries = [];
+      for (const [k, no] of nos.entries()) {
+        const f = FORM[no]; let data;
+        const doc = await getDoc(no); data = new Uint8Array(await (await doc.save(effVals(no), !f.fill)).arrayBuffer());
+        entries.push({ name: `${String(k + 1).padStart(2, '0')} ` + fileName(f, f.fill ? '작성' : ''), data, store: true });
+      }
+      if (nos.length === 1) { const f = FORM[nos[0]]; download(new Blob([entries[0].data], { type: 'application/hwp+zip' }), fileName(f, f.fill ? '작성' : '')); }
+      else { const blob = await HwpxFill.zip(entries);
+        download(new Blob([blob], { type: 'application/zip' }), `업무편람 서식 - ${s.title.replace(/[\\/:*?"<>|]/g, '')}(고른 서식 ${nos.length}종).zip`); }
+      exNote(btn, nos);
+    } catch (e) {
+      if (isFile) { // 파일로 직접 열면 브라우저가 묶기를 막음 → 하나씩 받기
+        alert('컴퓨터에서 파일로 직접 열면 묶어서 받을 수 없어 서식을 하나씩 받아요. (사이트 주소로 열면 압축 파일 하나로 받아요)');
+        for (const no of nos) { const f = FORM[no]; const doc = await getDoc(no); download(await doc.save(effVals(no), !f.fill), fileName(f, f.fill ? '작성' : '')); await new Promise(r => setTimeout(r, 600)); }
+      } else alert('묶음을 만들지 못했어요. 잠시 뒤 다시 해 보세요.');
+    } finally { btn.disabled = false; btn.textContent = old; }
+  }
+  // 묶음 받은 뒤: 고른 서식에 남은 예시 글 수를 단추 아래에 짧게
+  async function exNote(btn, nos) {
+    let n = 0, nf = 0; for (const no of nos) { if (!FORM[no].fill) continue; const k = (await getDoc(no)).examplesLeft(effVals(no)); if (k) { n += k; nf++; } }
+    let el = btn.parentNode.querySelector('.exnote'); if (!n) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement('p'); el.className = 'notice exnote'; el.setAttribute('role', 'status'); btn.insertAdjacentElement('afterend', el); }
+    el.textContent = exMsg(n, nos.length > 1 ? nf : 0); setTimeout(postH, 30);
+  }
+
+  /* ---------- 채우기 ---------- */
+  let fillNo = null, fillDoc = null;
+  // 서식 자료는 열 때 그 서식만 불러온다(script 태그라 파일로 열어도 됨)
+  const loading = {};
+  const loadScript = src => loading[src] || (loading[src] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = src + '?v=20261231'; s.onload = ok; s.onerror = () => { delete loading[src]; no(new Error('불러오기 실패: ' + src)); }; document.head.appendChild(s); }));
+  async function loadFillFiles(no) { await Promise.all([loadScript('manual/fill/_header.js'), loadScript('manual/fill/' + no + '.js')]); }
+  let headerBytes = null;
+  async function getDoc(no) {
+    if (fillDocs[no]) return fillDocs[no];
+    await loadFillFiles(no);
+    const cfg = FILL_CFG[no] || { rules: [], grow: [] };
+    if (!headerBytes) headerBytes = HwpxFill.b64ToBytes(window.MANUAL_FILL_HEADER);
+    fillDocs[no] = await HwpxFill.openForm(HwpxFill.b64ToBytes(window.MANUAL_FILL_FILES[no]), cfg, headerBytes);
+    usedKeys[no] = fillDocs[no].usedKeys();
+    return fillDocs[no];
+  }
+  let fillCtx = null; // 지금 쓰는 서식이 속한 상황 id
+  // 서식 하나 열기: 상황 안에서 열면 그 상황, 아니면(전체 목록·찾기) 그 서식이 있는 상황으로 → 3단계
+  function openFill(no, ctx) {
+    let sid = ctx || (flow.sit && formsOf(flow.sit).includes(no) ? flow.sit : D.situations.find(s => formsOf(s.id).includes(no)).id);
+    (sel[sid] = sel[sid] || new Set()).add(no);
+    if (pendingKeys(sid).length) applyDraft(sid);
+    go(3, { sit: sid, cur: no, top: true });
+  }
+  const onForm = () => view === 'sit' && flow.step === 3 && flow.cur !== 'common' && flow.cur === fillNo && FORM[fillNo] && FORM[fillNo].fill;
+  async function openForm(no) {
+    const f = FORM[no]; fillCtx = flow.sit;
+    $('#commonPane').classList.add('hide');
+    if (!f.fill) { // 받기만 하는 서식
+      fillNo = null; $('#formPane').classList.add('hide'); $('#plainPane').classList.remove('hide');
+      $('#plainPane').innerHTML = `<h2>서식 ${f.no} ${esc(f.name)}</h2><p>${badges(f)}</p><p class="notice">${esc(f.noFill || '화면에서 채우는 서식이 아니에요.')}</p><p class="muted lead">출처: 전북특별자치도교육청 「2026 학교법인 업무편람」 부록 서식 ${f.no} · 관련 본문: ${relText(f)}</p><a class="btn btn-primary" href="${blankHref(f.no)}" download="${esc(fileName(f))}">빈 서식 받기</a>`;
+      return;
+    }
+    $('#plainPane').classList.add('hide'); $('#formPane').classList.remove('hide');
+    if (fillNo === no && fillDoc && fillDoc === fillDocs[no] && $('#paperHost .hx-paper')) { renderSide(); renderPaper(); return; } // 같은 서식을 다시 누르면 그대로
+    fillNo = no; fillDoc = null; $('#exWarn').hidden = true;
+    $('#fillTitle').textContent = `서식 ${f.no} ${f.name}`;
+    $('#fillNotice').innerHTML = (f.kind === '법정' ? `<p class="notice"><b>법정 서식</b>(${esc(f.basis.replace(/^법정 서식\(|\)$/g, ''))})이에요. 제출 전에 법제처(law.go.kr)에서 <b>최신 서식을 확인</b>하세요.</p>`
+      : `<p class="notice blue"><b>예시 서식</b>이에요. 사안에 맞게 고쳐 쓰세요.</p>`) +
+      `<p class="muted lead">출처: 전북특별자치도교육청 「2026 학교법인 업무편람」 부록 서식 ${f.no} · 관련 본문: ${relText(f)}</p>`;
+    $('#paperHost').innerHTML = '<p class="muted" style="padding:20px">서식을 여는 중…</p>'; $('#fillFields').innerHTML = '';
+    try { const d = await getDoc(no); if (fillNo !== no) return; fillDoc = d; renderSide(); renderPaper(); renderWorkSide(); }
+    catch (e) { $('#paperHost').innerHTML = '<p class="notice">서식을 열지 못했어요. 최신 크롬·엣지·사파리에서 다시 열어 보세요.</p>'; console.error(e); }
+  }
+  /* 이 서식에 더 쓸 것: 그 서식에만 있는 값 + 칸 이름 옆 빈칸, 그리고 '공통 내용 — 이 서식만 바꾸기' */
+  const ownBadge = (no, k) => formVals[no] && k in formVals[no] ? ' <span class="sv own">이 서식만</span>' : '';
+  const fkeyInput = (no, k, v) => `<label class="${itemCls(KEYDEF[k])}">${fieldLabel(KEYDEF[k].label, ownBadge(no, k))}<input type="text" data-fkey="${k}" value="${esc(v[k] || '')}" placeholder="${esc(KEYDEF[k].ph)}"></label>`;
+  const blankInput = (fd, i, v) => `<label class="f-item">${fieldLabel(blankLabel(fd.label), PERSONAL_RE.test(fd.label) ? ' <span class="sv warn">저장 안 됨</span>' : '')}<input type="text" data-blank="${i}" value="${esc(fillDoc.fieldValue(fd, v))}"></label>`;
+  function renderSide() {
+    const no = fillNo, doc = fillDoc, v = effVals(no); let h = '';
+    const info = bundleInfo(fillCtx); const only = info.onlyOf(no);
+    h += '<p class="muted lead">공통 내용은 이미 들어가 있어요. 아래 칸에 쓰거나 서식 위를 바로 눌러 써요. <b id="leftN"></b></p>';
+    if (only.length || doc.fields.length) h += fieldGrid(only, k => fkeyInput(no, k, v), doc.fields.length ? (only.length ? '<div class="fgroup muted">서식의 빈칸</div>' : '') + doc.fields.map((fd, i) => blankInput(fd, i, v)).join('') : '');
+    else h += '<p class="muted">따로 쓸 칸이 없어요. 아래 원본 모양에서 서식 안 글을 바로 고치세요.</p>';
+    const com = fieldsOf(no).map(f => f.key).filter(k => info.common.includes(k));
+    if (com.length) h += `<details class="own" ${com.some(k => formVals[no] && k in formVals[no]) ? 'open' : ''}><summary>공통 내용 — 이 서식만 바꾸기 (${com.length})</summary><p class="muted" style="margin:4px 0 8px">여기서 바꾸면 이 서식에만 들어가요. 모든 서식에 넣을 값은 왼쪽 '공통 내용'에서 바꿔요.</p>${fieldGrid(com, k => fkeyInput(no, k, v))}<button type="button" class="btn btn-line btn-sm" data-ownreset style="margin-top:8px">이 서식만 바꾼 값 지우기</button></details>`;
+    $('#fillFields').innerHTML = h; bindSide(); updateLeft();
+  }
+  function updateLeft() {
+    const e = $('#leftN'); if (!e || !fillDoc) return; const v = effVals(fillNo);
+    const only = bundleInfo(fillCtx).onlyOf(fillNo).filter(k => !v[k]).length;
+    const total = fillDoc.fields.length + bundleInfo(fillCtx).onlyOf(fillNo).length;
+    const n = fillDoc.remaining(v).length + only; e.textContent = !total ? '' : n ? `남은 칸 ${n}` : '다 썼어요';
+    const chip = document.querySelector(`#workSide [data-cur="${fillNo}"] .badge`); if (chip) chip.outerHTML = chipOf(fillNo, bundleInfo(fillCtx));
+  }
+  const paperSoon = () => { clearTimeout(rerenderT); rerenderT = setTimeout(renderPaper, 200); };
+  function bindSide() {
+    const host = $('#fillFields'); const no = fillNo;
+    host.querySelectorAll('input[data-fkey]').forEach(inp => inp.addEventListener('input', () => {
+      const k = inp.dataset.fkey; const o = formVals[no] = formVals[no] || {};
+      const common = bundleInfo(fillCtx).common.includes(k);
+      if (common && inp.value === (cleanVals()[k] || '')) delete o[k]; else if (!common && !inp.value) delete o[k]; else o[k] = inp.value;
+      updateLeft(); paperSoon();
+    }));
+    host.querySelectorAll('input[data-blank]').forEach(inp => inp.addEventListener('input', () => { fillDoc.setField(fillDoc.fields[+inp.dataset.blank], inp.value); updateLeft(); paperSoon(); }));
+    const rs = host.querySelector('[data-ownreset]'); if (rs) rs.onclick = () => { delete formVals[no]; renderSide(); renderPaper(); };
+  }
+  // 서식 위를 바로 고치면 옆 빈칸에도 보이게
+  function syncSide() {
+    const v = effVals(fillNo);
+    document.querySelectorAll('#fillFields input[data-blank]').forEach(inp => { if (inp !== document.activeElement) inp.value = fillDoc.fieldValue(fillDoc.fields[+inp.dataset.blank], v); });
+    updateLeft();
+  }
+  function fitZoom() {
+    const z = $('#paperZoom'); const paper = z.querySelector('.hx-paper'); if (!paper) return;
+    // 회색 바탕 안쪽 너비(양쪽 여백 뺌)에 맞춰 줄임 → 종이 양옆 여백이 같게(보기만 줄이고 저장·인쇄 크기는 그대로)
+    const sc = z.parentElement, cs = getComputedStyle(sc); const avail = sc.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); const w = paper.offsetWidth; const k = Math.min(1, avail / w);
+    z.style.transform = k < 1 ? `scale(${k})` : ''; z.style.height = k < 1 ? (paper.offsetHeight * k) + 'px' : '';
+    z.style.width = k < 1 ? (w * k) + 'px' : '';
+  }
+  const PERSONAL_RE = /주민등록|외국인등록|여권번호|계좌번호/;
+  let tallT = 0;
+  /* 한 줄(칸)이 쪽 높이보다 길면 한글에서 잘림 → 알림 */
+  function checkTall() {
+    const pg = fillDoc && fillDoc.page; if (!pg) return;
+    const usable = (pg.h - pg.top - pg.bottom) / 75;
+    const tall = Array.from(document.querySelectorAll('#paperHost .hx-paper tr')).some(tr => tr.offsetHeight > usable);
+    $('#tallWarn').hidden = !tall;
+  }
+  function renderPaper() {
+    if (!fillDoc) return;
+    fillDoc.render($('#paperHost'), effVals(fillNo), {
+      growSpecs: (tbl, doc) => { const ti = Array.from(doc.doc.getElementsByTagNameNS('http://www.hancom.co.kr/hwpml/2011/paragraph', 'tbl')).indexOf(tbl); return (FILL_CFG[fillNo].grow || []).filter(g => g.t === ti && doc.canGrow(tbl, g)); },
+      noteRe: PERSONAL_RE,
+      onStructure: renderPaper,
+      onChange: () => { clearTimeout(tallT); tallT = setTimeout(() => { checkTall(); syncSide(); }, 300); }
+    });
+    fitZoom(); checkTall(); setTimeout(postH, 30);
+  }
+  addEventListener('resize', () => { if (onForm()) fitZoom(); });
+  addEventListener('afterprint', () => { $('#printHost').innerHTML = ''; });
+  // 저장되지 않는 내용이 있을 때 닫으면 알림
+  addEventListener('beforeunload', e => {
+    const unsaved = FIELD_DEFS.some(f => !f.store && vals[f.key]) || Object.values(formVals).some(o => Object.keys(o).length) || Object.values(drafts).some(o => Object.keys(o).length) || Object.values(fillDocs).some(d => d.overrides.size || d.addedRows.length);
+    if (unsaved) { e.preventDefault(); e.returnValue = ''; }
+  });
+  // 받은 뒤 남은 예시 글 안내(받기는 막지 않음)
+  const exMsg = (n, nf) => `받았어요. 노란 예시 글이 ${nf ? '서식 ' + nf + '종에 ' : ''}${n}곳 남아 있어요. 한글에서 고치거나 지워 주세요.`;
+  $('#fillSave').onclick = async () => { const f = FORM[fillNo]; try { download(await fillDoc.save(effVals(fillNo)), fileName(f, '작성')); const n = fillDoc.examplesLeft(effVals(fillNo)); const w = $('#exWarn'); w.hidden = !n; w.textContent = n ? exMsg(n) : ''; setTimeout(postH, 30); } catch (e) { alert('저장하지 못했어요: ' + e.message); } };
+  $('#fillBlank').onclick = async () => { const f = FORM[fillNo]; download(await fillDoc.save({}, true), fileName(f)); };
+  $('#fillReset').onclick = async () => { if (!confirm('이 서식에서 직접 고친 글자와 추가한 줄을 모두 지울까요? (공통 내용과 옆 칸 값 중 공통 값은 그대로)')) return; delete fillDocs[fillNo]; fillDoc = await getDoc(fillNo); renderSide(); renderPaper(); };
+  $('#fillPrint').onclick = () => {
+    const host = $('#printHost'); host.innerHTML = ''; const paper = $('#paperHost .hx-paper').cloneNode(true);
+    paper.querySelectorAll('[contenteditable]').forEach(e => e.removeAttribute('contenteditable')); host.appendChild(paper);
+    let st = document.getElementById('pageStyle'); if (!st) { st = document.createElement('style'); st.id = 'pageStyle'; document.head.appendChild(st); }
+    st.textContent = `@media print{@page{size:A4 ${fillDoc.page.landscape ? 'landscape' : 'portrait'};margin:0}}`;
+    // 브라우저 글꼴이 한글과 달라 조금 길어지면 한 쪽이 더 생김 → 원본 쪽수보다 조금(약 20% 안쪽) 넘칠 때만 살짝 줄여 맞춤
+    const f = FORM[fillNo]; const pageH = fillDoc.page.h / 75; const live = $('#paperHost .hx-paper');
+    const need = (f.pages || 1) * pageH * 0.96; const ratio = need / live.offsetHeight; // 0.96: 인쇄 때 조금 더 길어지는 만큼 여유
+    paper.style.zoom = ratio < 1 && ratio >= 0.78 ? String(Math.floor(ratio * 1000) / 1000) : '';
+    setTimeout(() => { window.print(); }, 50);
+  };
+
+  /* ---------- 편람 찾기 ---------- */
+  let SX = null;
+  function ensureSearch() {
+    if (SX) return Promise.resolve();
+    return new Promise(ok => { const s = document.createElement('script'); s.src = 'manual/search-data.js?v=20261224'; s.onload = () => { prepSearch(); ok(); }; document.head.appendChild(s); });
+  }
+  const bigrams = w => { const a = []; for (let i = 0; i < w.length - 1; i++) a.push(w.slice(i, i + 2)); return a; };
+  function prepSearch() {
+    const S = window.MANUAL_SEARCH; SX = S;
+    S.units.forEach(u => { u.ttl = u.p.filter(Boolean).join(' '); u.ws = u.w.split(' '); u.bg = new Set(); u.ws.concat(u.ttl.split(/\s+/)).forEach(w => bigrams(w.replace(/[「」()]/g, '')).forEach(b => u.bg.add(b))); });
+    renderChips();
+  }
+  const STOP = new Set(['하려면', '어떻게', '알려줘', '방법', '무엇', '언제', '관련', '절차', '하나요', '해야', '되나요', '경우', '대한', '있는', '위한']);
+  function tokens(q) {
+    const SYN = { 개최: '소집', 열기: '소집', 빌리기: '차입', 사임: '사임' };
+    const ts = q.replace(/[?!.,·ㆍ「」"'()]/g, ' ').split(/\s+/).map(t => t.replace(/(하려면|으려면|려면|하면|할때|에서|으로|하기|해야|에게|을|를|이|가|은|는|의|에|로|와|과|도|만)$/, '')).filter(t => t.length >= 2 && !STOP.has(t));
+    ts.slice().forEach(t => { if (SYN[t] && !ts.includes(SYN[t])) ts.push(SYN[t]); });
+    return ts;
+  }
+  function runFind(q, sit) {
+    ensureSearch().then(() => {
+      const toks = tokens(q); const host = $('#findRes');
+      if (!toks.length) { host.innerHTML = '<p class="muted">두 글자 이상 낱말로 찾아보세요.</p>'; return; }
+      const N = SX.units.length;
+      const idf = toks.map(t => { const df = SX.units.filter(u => u.ttl.includes(t) || u.w.includes(t)).length; return Math.log((N + 1) / (df + 1)) + 0.5; });
+      const compactQ = toks.join('');
+      const scored = SX.units.map(u => {
+        let sc = 0, hit = 0;
+        toks.forEach((t, i) => {
+          let s = 0; u.p.forEach((pt, lv) => { if (pt && pt.includes(t)) s = Math.max(s, [2, 4, 6][lv]); }); // 더 작은 제목에 있을수록 높게
+          if (u.ws.some(w => w.startsWith(t))) s += 3; else if (u.w.includes(t)) s += 2;
+          const bg = bigrams(t); if (bg.length) s += 2 * bg.filter(b => u.bg.has(b)).length / bg.length;
+          if (s >= 2) hit++; sc += s * idf[i];
+        });
+        if (toks.length > 1 && u.ttl.replace(/\s/g, '').includes(compactQ)) sc += 8; // 낱말이 붙어서 제목에 그대로 있으면
+        if (u.x) sc += 0.5;
+        return { u, sc: sc * (hit / toks.length) };
+      }).filter(r => r.sc > 2).sort((a, b) => b.sc - a.sc);
+      const mk = s => { let o = esc(s); toks.forEach(t => { o = o.replace(new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'), m => `<mark>${m}</mark>`); }); return o; };
+      let h = sit ? `<p class="notice blue find-sit">${esc(workOf(sit.id).title)} › <b>${esc(sitShort(sit))}</b> 서식: <a href="#" data-gosit="${sit.id}" style="font-weight:700;color:var(--accent)">이 상황의 서식 고르기 →</a></p>` : '';
+      if (!scored.length) h += '<p class="muted">찾은 결과가 없어요. 다른 말로 찾아보세요.</p>';
+      scored.slice(0, 12).forEach(({ u }) => {
+        const path = u.p.filter(Boolean); const last = path.pop() || '';
+        const relForms = new Set(u.f); D.forms.forEach(f => { if (f.relLinks.some(r => r.title && u.ttl.replace(/\s/g, '').startsWith(r.title.replace(/[\s>]/g, '')) && f.ch === u.c)) relForms.add(f.no); });
+        h += `<div class="res"><div class="path">제${u.c}장 ${esc(SX.chapters[u.c])}${path.length ? ' › ' + path.map(esc).join(' › ') : ''}</div><div class="ttl">${mk(last)}</div>
+          <div class="ex${u.x ? '' : ' none'}">${u.x ? '“' + mk(u.x) + '”' : '이 부분은 표·목록이라 발췌를 싣지 않았어요. 편람 원문에서 확인하세요.'}</div>
+          <div class="pg">편람 ${u.pg}쪽 (PDF ${u.pdf}쪽)${u.k ? ' <span class="muted" style="font-weight:400">· 앞 쪽 제목에서 이어지는 쪽</span>' : ''}</div>
+          ${relForms.size ? `<div class="rel">${[...relForms].slice(0, 5).map(no => { const f = FORM[no]; return f ? (f.fill ? `<button type="button" class="btn btn-ghost btn-sm" data-fill="${no}">서식 ${no} ${esc(f.name)} 채우기</button>` : `<a class="btn btn-line btn-sm" href="${blankHref(no)}" download="${esc(fileName(f))}">서식 ${no} ${esc(f.name)} 받기</a>`) : ''; }).join('')}</div>` : ''}</div>`;
+      });
+      host.innerHTML = h; setTimeout(postH, 30);
+    });
+  }
+  function renderChips() {
+    $('#chips').innerHTML = D.situations.filter(s => !s.rare).map(s => `<button type="button" data-chip="${s.id}">${esc(s.title)}</button>`).join('');
+  }
+  $('#chips').addEventListener('click', e => { const b = e.target.closest('[data-chip]'); if (!b) return; const s = D.situations.find(x => x.id === b.dataset.chip); $('#findQ').value = s.title; runFind(s.q, s); });
+  $('#findForm').addEventListener('submit', e => { e.preventDefault(); runFind($('#findQ').value); });
+  $('#findRes').addEventListener('click', e => { if (e.target.closest('[data-gosit]')) e.preventDefault(); });
+
+  renderAll(); try { history.replaceState(stateNow(), ''); } catch (e) {} renderFlow();
+  // 검사용: 고치지 않은 새 서식 문서
+  async function freshDoc(no) { await getDoc(no); return HwpxFill.openForm(HwpxFill.b64ToBytes(window.MANUAL_FILL_FILES[no]), FILL_CFG[no] || { rules: [], grow: [] }, headerBytes); }
+  window.MANUAL_APP = { openFill, show, go, flow, sel, WORKS, SECTIONS, selList, runFind, vals, getDoc, freshDoc, FILL_CFG, renderPaper, bundleInfo, formVals, drafts, effVals, applyDraft, fillDocs, KEYDEF,
+    renderBundle: () => renderFlow(),
+    // 검사용: 상황의 서식을 모두(또는 nos만) 고르고 3단계 공통 내용으로
+    setSit: (id, nos) => { sel[id] = new Set(nos || formsOf(id)); go(3, { sit: id, cur: 'common' }); } };
+})();
+</script>
+</body>
+</html>

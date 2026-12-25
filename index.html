@@ -296,8 +296,8 @@
     .sec-head h2{font-size:20px;}
   }
 </style>
-<link rel="stylesheet" href="design/dashboard.css?v=20261207-3">
-<script defer src="design/dashboard.js?v=20261218-calbak"></script>
+<link rel="stylesheet" href="design/dashboard.css?v=20261227-manual">
+<script defer src="design/dashboard.js?v=20261225-beta"></script>
 </head>
 <body>
 <header class="nav">
@@ -314,6 +314,7 @@
       <button data-tab="settle" data-kind="settle">결산</button>
       <button data-tab="board">이사회<span class="beta-badge">BETA</span></button>
       <button data-tab="docreg">문서등록대장</button>
+      <button data-tab="manual">업무편람<span class="beta-badge">BETA</span></button>
     </nav>
     <div class="nav-right">
       <button class="hamb" onclick="document.getElementById('tabs').classList.toggle('open')">☰</button>
@@ -916,6 +917,12 @@
     <div class="sec-head"><span class="dot">🗂️</span><h2>문서등록대장</h2></div>
     <p class="sec-sub">생산·접수 문서를 한 대장에 등록해요. 입력한 내용은 이 컴퓨터의 브라우저에만 저장되고, 엑셀로 내보내거나 불러올 수 있어요.</p>
     <iframe id="docregFrame" title="문서등록대장" style="width:100%;min-height:80vh;border:1px solid var(--line);border-radius:var(--radius);background:#fff;display:block;"></iframe>
+  </section>
+
+  <section class="panel" id="panel-manual">
+    <div class="sec-head"><span class="dot">📚</span><h2>업무편람 서식·찾기 <span class="beta-badge">BETA</span></h2></div>
+    <p class="sec-sub">2026 학교법인 업무편람(전북특별자치도교육청)의 부록 서식을 상황별로 찾아 채우고, 본문을 찾아봐요.</p>
+    <iframe id="manualFrame" title="업무편람 서식·찾기" style="width:100%;min-height:400px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;display:block;"></iframe>
   </section>
 
   <section class="panel" id="panel-board">
@@ -4205,6 +4212,21 @@ document.getElementById('tabs').addEventListener('click', e => {
     fit(); try { new ResizeObserver(fit).observe(fr.contentDocument.body); } catch (_) { setInterval(fit, 1000); }
   });
   fr.src = 'docreg.html?v=20261207';
+});
+/* 업무편람(서식·찾기)은 manual.html 따로 파일. 처음 열 때만 불러옴 (2026-12-24 시험판) */
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.dataset.tab !== 'manual') return;
+  const fr = document.getElementById('manualFrame'); if (!fr.getAttribute('src')) fr.src = 'manual.html?v=20261231';
+});
+/* 업무편람 화면이 보내는 높이·이동 요청 (파일로 직접 열어도 되게 postMessage) */
+window.addEventListener('message', e => {
+  const fr = document.getElementById('manualFrame'); const d = e.data || {};
+  if (!fr || e.source !== fr.contentWindow) return;
+  if (d.type === 'manual-height' && d.h > 0) fr.style.height = (d.h + 20) + 'px';
+  if (d.type === 'law-go' && /^[a-z]+$/.test(d.tab || '')) {
+    const t = document.querySelector('#tabs [data-tab="' + d.tab + '"]'); if (t) t.click();
+    if (/^[a-z]+$/.test(d.sub || '')) { const sb = document.querySelector('#panel-' + d.tab + ' .subtabs button[data-sub="' + d.sub + '"]'); if (sb) sb.click(); }
+  }
 });
 </script>
 <!-- Cloudflare Web Analytics --><script type='module'>if (location.protocol !== 'file:') { const beacon = document.createElement('script'); beacon.type = 'module'; beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js'; beacon.dataset.cfBeacon = '{"token": "0b401bfbdcfe4259822f52c8a912a58c"}'; document.head.append(beacon); }</script><!-- End Cloudflare Web Analytics -->
