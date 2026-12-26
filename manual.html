@@ -42,7 +42,11 @@
   .search-card .name-res{margin-top:10px;} .find-form{display:flex;gap:8px;white-space:nowrap;} .find-res{margin-top:8px;} .src-note{margin-top:12px;}
   .bundle-note{margin:10px 0 4px;} .find-sit{margin:6px 0 4px;} .common-store{margin-top:10px;}
   /* 3단계 흐름: 배치 값(폭·칸 수·간격)은 여기 한곳 */
-  .mtabs{margin-bottom:10px;} .mtabs button{padding:6px 14px;font-size:14px;}
+  /* 보기 단추 줄 오른쪽: 편람 원본 내려받기 */
+  .top-row{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .book-dl{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;} .book-dl small{font-size:12px;font-weight:400;}
+  .rel-line{display:flex;gap:8px;margin:-6px 0 10px;} .rel-line > span:first-child{flex:none;} .rel-t{display:block;} .rel-t .pg{white-space:nowrap;} .rel-no{display:none;}
+  .mtabs{margin-bottom:0;} .mtabs button{padding:6px 14px;font-size:14px;}
   ol.flow{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
   ol.flow button{width:100%;text-align:left;border:none;border-bottom:3px solid var(--line);background:none;padding:6px 2px 8px;font-family:inherit;font-size:15px;font-weight:600;color:var(--muted);cursor:pointer;}
   ol.flow button[aria-current]{border-bottom-color:var(--navy);color:var(--navy);font-weight:800;}
@@ -111,18 +115,24 @@
   table.list th,table.list td{border-bottom:1px solid #edf0f5;padding:9px 8px;text-align:left;vertical-align:top;}
   table.list th{background:#f6f8fb;color:var(--navy);font-size:13px;white-space:nowrap;}
   table.list td.no{white-space:nowrap;font-weight:700;color:var(--navy);}
-  table.list td.act{white-space:nowrap;text-align:right;width:1%;}
+  table.list td.act{white-space:nowrap;text-align:right;width:1%;} table.list td.act .btn + .btn{margin-left:6px;}
   table.list td.act .nofill{display:block;white-space:normal;width:max-content;max-width:16em;margin:4px 0 0 auto;text-align:left;}
   table.list td:nth-child(2){min-width:13em;} /* 서식 이름이 먼저 읽히게 너무 좁아지지 않게 */
   h3.ch{font-size:15px;color:var(--navy);margin:18px 0 6px;}
   /* 찾기 */
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;}
   .chips button{border:1px solid #cfe0f5;background:#eef4fc;color:#1f3d66;border-radius:999px;padding:6px 12px;font:600 13px inherit;font-family:inherit;cursor:pointer;}
-  .res{padding:12px 0;border-top:1px solid #edf0f5;}
-  .res .path{font-size:13px;color:var(--muted);} .res .ttl{font-weight:700;color:var(--navy);font-size:15px;}
-  .res .ex{margin:4px 0;font-size:14px;} .res .ex.none{color:var(--muted);font-style:italic;}
-  .res .pg{font-size:13px;font-weight:700;color:#1f4f99;}
-  .res .rel{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;}
+  .res{padding:14px 0 10px;border-top:1px solid #edf0f5;}
+  .res-h{display:flex;gap:10px;justify-content:space-between;align-items:baseline;margin:0;font-weight:700;color:var(--navy);font-size:15px;} .res-h:focus{outline:none;}
+  button.res-t{border:none;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;} button.res-t::before{content:"▸";color:var(--accent);margin-right:8px;} button.res-t[aria-expanded=true]::before{content:"▾";} button.res-t:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
+  .res .pg{font-size:13px;font-weight:700;color:#1f4f99;white-space:nowrap;}
+  .res-ch{font-size:13px;color:var(--muted);margin:0 0 4px;}
+  .res-row{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:0 8px;align-items:baseline;width:100%;padding:6px 0;border:none;background:none;text-align:left;font:inherit;font-size:14px;color:var(--ink);overflow-wrap:anywhere;}
+  .res-row::before{content:"";} button.res-row{cursor:pointer;} button.res-row::before{content:"▸";color:var(--accent);font-size:17px;line-height:1;} button.res-row[aria-expanded=true]::before{content:"▾";}
+  button.res-row:hover{background:#f3f6fb;} button.res-row:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
+  .res-open{padding:0 0 8px 20px;font-size:14px;} .res-open .ex{margin:2px 0;} .res-open .ex + .pdf{margin-bottom:6px;} .res-open .pdf{font-size:13px;color:var(--muted);} .res-open a,a.pg{color:#1f4f99;font-weight:700;}
+  .res .rel{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;} .res details.rel{display:block;} .res details.rel summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--navy);} .res details.rel div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+  .res .rel .btn{text-align:left;} .find-more{margin:8px 0 4px;}
   mark{background:#fff0a8;padding:0 1px;}
   /* 채우기 */
   .fill-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;}
@@ -156,8 +166,9 @@
   .hide{display:none!important;}
   footer.credit{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 24px;}
   .help ol{margin:6px 0 0;padding-left:20px;} .help li{margin:3px 0;}
-  @media (max-width:560px){ .src-line .src-w{display:none;} .src-line .src-n{display:inline;} } /* 좁은 화면: 위 안내는 두 줄 안으로, 나머지는 도움말에 */
+  @media (max-width:560px){ .book-dl{display:grid;grid-template-columns:1fr 1fr;width:100%;} .book-dl > span{grid-column:1/-1;} .book-dl .btn{flex-direction:column;gap:0;justify-content:center;} .src-line .src-w{display:none;} .src-line .src-n{display:inline;} } /* 좁은 화면: 위 안내는 두 줄 안으로, 나머지는 도움말에 */
   @media (max-width:860px){
+    .rel-no{display:inline;}
     .work{grid-template-columns:minmax(0,1fr);} .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
     .wlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:2px 6px;} /* 좁은 폭: 고른 서식 목록이 위로, 여러 줄로 */
     .pick-row{grid-template-columns:22px 3em minmax(0,1fr);} .pick-row .act{grid-column:3;justify-content:flex-start;max-width:none;} .pick-row .act .nofill{text-align:left;}
@@ -189,12 +200,18 @@
   <p>전북특별자치도교육청 「2026 학교법인 업무편람」의 부록 서식 83종과 본문 찾기 · 입력한 내용은 이 컴퓨터 브라우저 안에서만 처리돼요</p>
 </header>
 <div class="wrap" id="app">
+  <div class="top-row">
   <nav class="mtabs" aria-label="보기 바꾸기">
     <button type="button" data-view="sit" class="on">업무별 서식</button>
     <button type="button" data-view="all">장별 전체 목록</button>
     <button type="button" data-view="find">편람 찾기</button>
   </nav>
-  <p class="muted src-line"><span class="src-w">출처: 「2026 학교법인 업무편람」(전북특별자치도교육청) · 입력한 내용은 이 브라우저 안에서만 처리(외부로 안 보냄) · 임원 이름·날짜·서식에 직접 쓴 글은 저장 안 돼 닫으면 사라져요 · 시험 중(BETA)인 메뉴라 제출 전 원문과 최신 서식(법제처) 확인, 이상한 점은 위 문의·건의로</span><span class="src-n">시험 중 메뉴 · 입력한 내용은 외부로 안 보냄 · 직접 쓴 글은 닫으면 사라져요</span></p>
+  <div class="book-dl" id="bookDl"><span class="muted">내려받기</span>
+    <a class="btn btn-line btn-sm" href="manual/book/handbook-2026.pdf" download="2026 학교법인 업무편람 (본문).pdf">업무편람 본문 <small>(PDF, 3.7MB)</small></a>
+    <a class="btn btn-line btn-sm" href="manual/book/forms-2026.hwpx" download="2026 학교법인 업무편람 (부록 서식).hwpx">부록 서식 전체 <small>(한글, 0.8MB)</small></a>
+  </div>
+  </div>
+  <p class="muted src-line"><span class="src-w">출처: 「2026 학교법인 업무편람」(전북특별자치도교육청 예산과) · 입력한 내용은 이 브라우저 안에서만 처리(외부로 안 보냄) · 임원 이름·날짜·서식에 직접 쓴 글은 저장 안 돼 닫으면 사라져요 · 시험 중(BETA)인 메뉴라 제출 전 원문과 최신 서식(법제처) 확인, 이상한 점은 위 문의·건의로</span><span class="src-n">출처: 전북특별자치도교육청 예산과 · 입력한 내용은 외부로 안 보냄 · 직접 쓴 글은 닫으면 사라져요</span></p>
 
   <!-- 이름 찾기 (1단계·전체 목록 공통) -->
   <div class="card search-card" id="nameBox">
@@ -252,7 +269,7 @@
       <h2>편람 찾기</h2>
       <p class="notice blue">여기 나오는 글은 <b>편람 발췌</b>예요. 정확한 내용은 편람 원문과 최신 법령을 확인하세요. 찾는 말은 외부로 보내지 않아요.</p>
       <div id="findRes" class="find-res"></div>
-      <p class="muted src-note">출처: 전북특별자치도교육청 「2026 학교법인 업무편람」 본문. 쪽은 편람에 인쇄된 쪽이고, 괄호 안은 PDF 파일의 쪽이에요.</p>
+      <p class="muted src-note">쪽은 편람에 인쇄된 쪽이에요. PDF 파일에서는 10을 더한 쪽이에요(편람 1쪽 = PDF 11쪽).</p>
     </div>
   </section>
 
@@ -265,7 +282,7 @@
       <li><b>3. 쓰고 받기</b>에서 왼쪽 <b>공통 내용</b>(법인 이름·임원 이름·날짜처럼 여러 서식에 같이 들어가는 값)을 한 번 넣고 <b>고른 서식에 넣기</b>를 누르세요. 공통 내용은 <b>엑셀</b>로도 올릴 수 있어요(공통 내용 양식 받기 → 값 칸에 써서 끌어다 놓기 또는 파일 고르기).</li>
       <li>왼쪽 목록에서 서식을 누르면 그 서식에만 더 쓸 칸과 원본 모양이 나와요. <span class="badge b-left">더 쓸 칸 N</span>은 아직 비어 있는 칸 수예요. 원본 한글 서식의 글꼴·칸·선은 그대로 두고 글자만 넣어요.</li>
       <li>□·[ ] 칸은 눌러서 표시해요. 줄이 모자라면 표 오른쪽 <b>＋</b> 단추로 같은 모양 줄을 늘리고, <b>－</b>로 늘린 줄을 지워요. <b>이 서식 받기</b>는 지금 서식 하나를, <b>고른 서식 모두 받기</b>는 고른 서식을 한 번에 받아요. <b>빈 서식 받기</b>는 원본 한글 파일 그대로예요.</li>
-      <li>서식 이름을 알면 첫 화면의 <b>서식 이름 찾기</b>나 <b>장별 전체 목록</b>에서 바로 고를 수 있어요. <b>편람 찾기</b>는 편람 본문에서 제목·짧은 발췌·쪽수를 보여 줘요.</li>
+      <li>서식 이름을 알면 첫 화면의 <b>서식 이름 찾기</b>나 <b>장별 전체 목록</b>에서 바로 고를 수 있어요. <b>편람 찾기</b>는 편람 본문에서 제목과 쪽수를 주제별로 보여 줘요. ▸ 표시가 있는 줄을 누르면 짧은 발췌와 PDF 쪽수가 나와요.</li>
       <li>법인 이름·주소 같은 <span class="sv" style="color:var(--good);font-weight:700">저장됨</span> 값은 다음에도 쓰도록 이 컴퓨터 브라우저에만 저장돼요. 임원 이름·생년월일·연락처·날짜와 서식에 직접 쓴 글(주민등록번호·계좌번호 포함)은 저장되지 않아 이 화면을 닫으면 사라지니, 다 쓰면 받아 두세요.</li>
       <li>서식과 설명은 「2026 학교법인 업무편람」(전북특별자치도교육청)에서 가져왔어요. 입력한 내용은 이 브라우저 안에서만 처리하고 외부로 보내지 않아요.</li>
       <li>업무편람은 시험 중(BETA)인 메뉴예요. 이상한 점은 위쪽 문의·건의로 알려 주세요. <span class="badge b-law">법정</span> 서식은 법령이 바뀌면 달라질 수 있어요. 제출 전에 법제처(law.go.kr)에서 최신 서식을 확인하세요. <span class="badge b-ex">예시</span> 서식은 사안에 맞게 고쳐 써요.</li>
@@ -286,6 +303,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const inFrame = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
   const isFile = location.protocol === 'file:';
+  if (isFile) document.querySelectorAll('#bookDl a').forEach(a => { a.target = '_blank'; }); // 파일로 열면 PDF가 받아지지 않고 열리므로, 쓰던 화면이 바뀌지 않게 새 탭으로
 
   /* 법인회계Master 안이 아닌 곳(직접 주소)으로 열면 위쪽에 문의·건의 버튼, 아래 크레딧. 안에서 열면 바깥 화면 것을 씀 */
   if (!inFrame) { const a = document.createElement('a'); a.className = 'contact'; a.href = 'https://open.kakao.com/o/g4Tap2Ri'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '문의·건의 ↗'; $('header.top').appendChild(a); }
@@ -460,7 +478,20 @@
     if (f.noFill) s += `<span class="muted nofill">받기만: ${esc(f.noFill)}</span>`;
     return s;
   }
-  function relText(f) { return f.relLinks.filter(r => r.pg).map(r => `${f.chTitle.replace(/ㆍ/g, '·')} ${esc(r.title)} <span class="pg">${r.pg}쪽</span>`).join('<br>'); }
+  /* 관련 본문: 제목과 쪽수만 한 줄씩(쪽 순서, 똑같이 보이는 줄은 하나). 제목만으로 알기 어려우면 윗제목을 짧게 붙임 */
+  const noNum = t => t.replace(/^([Ⅰ-Ⅻ]|\d+\.|[가-하]\.)\s*/, '').replace(/^(\S) (\S)$/, '$1$2'); // '4. 직인의…' → '직인의…', '임 원' → '임원'
+  const noLaw = t => t.replace(/\s*\([^()]*(법|영|규칙)[^()]*제\d+조[^()]*\)$|\s*\(「[^()]*\)$/, '');
+  const VAGUE = /^(개요|목적|개념|의의|제출서류|세부 (업무|추진) 절차|작성.*불이행.*)$/;
+  function relLines(f) {
+    const seen = new Set();
+    return f.relLinks.filter(r => r.pg).sort((a, b) => a.pg - b.pg).map(r => {
+      const p = r.title.split(' > ').map(t => noLaw(noNum(t))); let t = p.pop(); const up = p.pop();
+      if (up && VAGUE.test(t)) t = (up.length > 14 ? up.split(' ').slice(0, 2).join(' ') : up) + ' › ' + t;
+      return { t, pg: r.pg };
+    }).filter(l => { const k = l.t + l.pg; return !seen.has(k) && seen.add(k); });
+  }
+  const relText = f => relLines(f).map(l => `<span class="rel-t">${esc(l.t)} <span class="pg">${l.pg}쪽</span></span>`).join('');
+  const relLine = f => `<div class="muted rel-line"><span>관련 본문</span><span>${relText(f)}</span></div>`;
 
   if (inFrame) { $('header.top').classList.add('hide'); document.documentElement.classList.add('in-frame'); }
 
@@ -503,6 +534,7 @@
     view = v; ['sit', 'all', 'find'].forEach(k => $('#v-' + k).classList.toggle('hide', k !== v));
     document.querySelectorAll('.mtabs button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
     $('#nameBox').classList.toggle('hide', !(v === 'all' || (v === 'sit' && flow.step === 1)));
+    $('#bookDl').classList.toggle('hide', v === 'sit' && flow.step !== 1);
     if (v === 'find') ensureSearch();
     if (v === 'sit') renderFlow();
     if (!noPush) pushState();
@@ -522,7 +554,7 @@
     flow.step = step; view = 'sit';
     ['sit', 'all', 'find'].forEach(k => $('#v-' + k).classList.toggle('hide', k !== 'sit'));
     document.querySelectorAll('.mtabs button').forEach(b => b.classList.toggle('on', b.dataset.view === 'sit'));
-    $('#nameBox').classList.toggle('hide', step !== 1);
+    $('#nameBox').classList.toggle('hide', step !== 1); $('#bookDl').classList.toggle('hide', step !== 1);
     renderFlow();
     if (!o.noPush) pushState();
     if (moved || o.top) toTop(step === 3 && flow.cur !== 'common' && innerWidth < 860 ? '.work-main' : '#flowSteps');
@@ -786,7 +818,12 @@
     let h = '';
     Object.entries(D.chapters).forEach(([ch, t]) => {
       h += `<h3 class="ch">제${ch}장 ${esc(t)}</h3><table class="list"><thead><tr><th>번호</th><th>서식 이름</th><th>근거</th><th>관련 본문</th><th></th></tr></thead><tbody>`;
-      D.forms.filter(f => f.ch === +ch).forEach(f => { h += `<tr><td class="no">${f.no}</td><td>${esc(f.name)} ${badges(f)}</td><td class="muted">${esc(f.basis)}</td><td class="muted">${relText(f)}</td><td class="act">${actions(f)}</td></tr>`; });
+      // 이어진 서식의 관련 본문이 똑같으면 칸을 하나로 합침(좁은 화면은 첫 서식에 '1-1~1-2'처럼 적음)
+      const fs = D.forms.filter(f => f.ch === +ch), rels = fs.map(relText);
+      fs.forEach((f, i) => {
+        let n = 1, rel = ''; while (rels[i] && rels[i + n] === rels[i]) n++;
+        if (!i || !rels[i] || rels[i - 1] !== rels[i]) rel = `<td class="muted"${n > 1 ? ` rowspan="${n}"` : ''}>${rels[i]}${n > 1 ? `<span class="rel-no">(서식 ${f.no}~${fs[i + n - 1].no})</span>` : ''}</td>`;
+        h += `<tr><td class="no">${f.no}</td><td>${esc(f.name)} ${badges(f)}</td><td class="muted">${esc(f.basis)}</td>${rel}<td class="act">${actions(f)}</td></tr>`; });
       h += '</tbody></table>';
     });
     $('#allList').innerHTML = h;
@@ -869,7 +906,7 @@
     $('#commonPane').classList.add('hide');
     if (!f.fill) { // 받기만 하는 서식
       fillNo = null; $('#formPane').classList.add('hide'); $('#plainPane').classList.remove('hide');
-      $('#plainPane').innerHTML = `<h2>서식 ${f.no} ${esc(f.name)}</h2><p>${badges(f)}</p><p class="notice">${esc(f.noFill || '화면에서 채우는 서식이 아니에요.')}</p><p class="muted lead">출처: 전북특별자치도교육청 「2026 학교법인 업무편람」 부록 서식 ${f.no} · 관련 본문: ${relText(f)}</p><a class="btn btn-primary" href="${blankHref(f.no)}" download="${esc(fileName(f))}">빈 서식 받기</a>`;
+      $('#plainPane').innerHTML = `<h2>서식 ${f.no} ${esc(f.name)}</h2><p>${badges(f)}</p><p class="notice">${esc(f.noFill || '화면에서 채우는 서식이 아니에요.')}</p><p class="muted lead">출처: 전북특별자치도교육청 「2026 학교법인 업무편람」 부록 서식 ${f.no}</p>${relLine(f)}<a class="btn btn-primary" href="${blankHref(f.no)}" download="${esc(fileName(f))}">빈 서식 받기</a>`;
       return;
     }
     $('#plainPane').classList.add('hide'); $('#formPane').classList.remove('hide');
@@ -878,7 +915,7 @@
     $('#fillTitle').textContent = `서식 ${f.no} ${f.name}`;
     $('#fillNotice').innerHTML = (f.kind === '법정' ? `<p class="notice"><b>법정 서식</b>(${esc(f.basis.replace(/^법정 서식\(|\)$/g, ''))})이에요. 제출 전에 법제처(law.go.kr)에서 <b>최신 서식을 확인</b>하세요.</p>`
       : `<p class="notice blue"><b>예시 서식</b>이에요. 사안에 맞게 고쳐 쓰세요.</p>`) +
-      `<p class="muted lead">출처: 전북특별자치도교육청 「2026 학교법인 업무편람」 부록 서식 ${f.no} · 관련 본문: ${relText(f)}</p>`;
+      `<p class="muted lead">출처: 전북특별자치도교육청 「2026 학교법인 업무편람」 부록 서식 ${f.no}</p>${relLine(f)}`;
     $('#paperHost').innerHTML = '<p class="muted" style="padding:20px">서식을 여는 중…</p>'; $('#fillFields').innerHTML = '';
     try { const d = await getDoc(no); if (fillNo !== no) return; fillDoc = d; renderSide(); renderPaper(); renderWorkSide(); }
     catch (e) { $('#paperHost').innerHTML = '<p class="notice">서식을 열지 못했어요. 최신 크롬·엣지·사파리에서 다시 열어 보세요.</p>'; console.error(e); }
@@ -982,6 +1019,9 @@
   function prepSearch() {
     const S = window.MANUAL_SEARCH; SX = S;
     S.units.forEach(u => { u.ttl = u.p.filter(Boolean).join(' '); u.ws = u.w.split(' '); u.bg = new Set(); u.ws.concat(u.ttl.split(/\s+/)).forEach(w => bigrams(w.replace(/[「」()]/g, '')).forEach(b => u.bg.add(b))); });
+    // 묶음(주제): 가·나·다가 있는 '1.' 제목은 그 제목으로, 없으면 'Ⅰ' 제목으로
+    const kids = new Set(S.units.filter(u => u.p[2]).map(u => u.c + u.p[0] + u.p[1]));
+    S.units.forEach((u, i) => { u.i = i; const lv = kids.has(u.c + u.p[0] + u.p[1]) ? 1 : 0; u.top = u.p[lv]; u.g = u.c + u.p.slice(0, lv + 1).join('|'); u.row = u.p[lv + 1] || ''; }); // row가 비면 주제 제목 바로 아래 글 → 묶음 머리가 그 항목
     renderChips();
   }
   const STOP = new Set(['하려면', '어떻게', '알려줘', '방법', '무엇', '언제', '관련', '절차', '하나요', '해야', '되나요', '경우', '대한', '있는', '위한']);
@@ -990,6 +1030,31 @@
     const ts = q.replace(/[?!.,·ㆍ「」"'()]/g, ' ').split(/\s+/).map(t => t.replace(/(하려면|으려면|려면|하면|할때|에서|으로|하기|해야|에게|을|를|이|가|은|는|의|에|로|와|과|도|만)$/, '')).filter(t => t.length >= 2 && !STOP.has(t));
     ts.slice().forEach(t => { if (SYN[t] && !ts.includes(SYN[t])) ts.push(SYN[t]); });
     return ts;
+  }
+  const pdfLink = (u, cls, txt) => `<a${cls} href="manual/book/handbook-2026.pdf#page=${u.pdf}" target="_blank" rel="noopener" aria-label="PDF ${u.pdf}쪽 열기">${txt}</a>`;
+  const pgSpan = us => { const a = us[0].pg, b = us[us.length - 1].pg; return a === b ? `${a}쪽` : `${a}~${b}쪽`; };
+  const FIND_FIRST = 4, FIND_MORE = 10; // 처음 보이는 묶음 수, '더 보기'마다 더 보이는 수
+  let findLeft = [];
+  /* 한 묶음: 주제 이름·쪽 범위 → 장 이름 → 편람 순서대로 제목·쪽수 한 줄씩(발췌는 눌러서) → 이 주제의 서식 */
+  function groupHtml(us, mk) {
+    const rows = [], head = us.filter(u => !u.row); us.filter(u => u.row).forEach(u => { const r = rows[rows.length - 1]; if (r && r[0].row === u.row) r.push(u); else rows.push([u]); });
+    const forms = new Set(); us.forEach(u => { u.f.forEach(no => forms.add(no)); D.forms.forEach(f => { if (f.ch === u.c && f.relLinks.some(r => r.title && u.ttl.replace(/\s/g, '').startsWith(r.title.replace(/[\s>]/g, '')))) forms.add(f.no); }); });
+    const btns = D.forms.filter(f => forms.has(f.no)).map(f => f.fill ? `<button type="button" class="btn btn-ghost btn-sm" data-fill="${f.no}">서식 ${f.no} ${esc(f.name)} 채우기</button>` : `<a class="btn btn-line btn-sm" href="${blankHref(f.no)}" download="${esc(fileName(f))}">서식 ${f.no} ${esc(f.name)} 받기</a>`);
+    const openBox = (r) => `<div class="res-open" id="ex${r[0].i}" hidden>${r.map(u => `${u.x ? `<div class="ex">“${mk(u.x)}”</div>` : ''}<div class="pdf">편람 ${u.pg}쪽 · ${pdfLink(u, '', `PDF ${u.pdf}쪽 열기 ↗`)}</div>`).join('')}</div>`;
+    // 묶음 머리: 주제 제목 바로 아래 글이 찾아졌으면 쪽수가 원문 링크, 발췌가 있으면 주제 이름을 눌러 펼침
+    const top = mk(noNum(us[0].top)), hx = head.some(u => u.x);
+    return `<div class="res"><h3 class="res-h" tabindex="-1"${head.length ? ` data-units="${head.map(u => u.i).join(' ')}"` : ''}>${hx ? `<button type="button" class="res-t" aria-expanded="false" aria-controls="ex${head[0].i}">${top}</button>` : `<span>${top}</span>`}${head.length ? pdfLink(head[0], ' class="pg"', pgSpan(us)) : `<span class="pg">${pgSpan(us)}</span>`}</h3><p class="res-ch">제${us[0].c}장 ${esc(SX.chapters[us[0].c])}</p>${hx ? openBox(head) : ''}${rows.map(r => {
+      const ids = `data-units="${r.map(u => u.i).join(' ')}"`, ttl = `<span class="ttl">${mk(r[0].row)}</span>`;
+      if (!r.some(u => u.x)) return `<div class="res-row" ${ids}>${ttl}${pdfLink(r[0], ' class="pg"', pgSpan(r))}</div>`; // 발췌 없음: 쪽수를 누르면 PDF
+      return `<button type="button" class="res-row" aria-expanded="false" aria-controls="ex${r[0].i}" ${ids}>${ttl}<span class="pg">${pgSpan(r)}</span></button>${openBox(r)}`;
+    }).join('')}${!btns.length ? '' : btns.length <= 3 ? `<div class="rel">${btns.join('')}</div>` : `<details class="rel"><summary>서식 ${btns.length}종 보기</summary><div>${btns.join('')}</div></details>`}</div>`;
+  }
+  function moreFind(focus) {
+    const host = $('#findRes'), old = host.querySelector('.find-more'); if (old) old.remove();
+    const html = findLeft.splice(0, focus ? FIND_MORE : FIND_FIRST).join(''); const n = host.querySelectorAll('.res').length;
+    host.insertAdjacentHTML('beforeend', html + (findLeft.length ? `<button type="button" class="btn btn-line find-more">더 보기 (남은 주제 ${findLeft.length}개)</button>` : ''));
+    if (focus) host.querySelectorAll('.res')[n].querySelector('.res-h').focus({ preventScroll: true }); // 키보드로 이어서 읽게
+    setTimeout(postH, 30);
   }
   function runFind(q, sit) {
     ensureSearch().then(() => {
@@ -1013,15 +1078,10 @@
       const mk = s => { let o = esc(s); toks.forEach(t => { o = o.replace(new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'), m => `<mark>${m}</mark>`); }); return o; };
       let h = sit ? `<p class="notice blue find-sit">${esc(workOf(sit.id).title)} › <b>${esc(sitShort(sit))}</b> 서식: <a href="#" data-gosit="${sit.id}" style="font-weight:700;color:var(--accent)">이 상황의 서식 고르기 →</a></p>` : '';
       if (!scored.length) h += '<p class="muted">찾은 결과가 없어요. 다른 말로 찾아보세요.</p>';
-      scored.slice(0, 12).forEach(({ u }) => {
-        const path = u.p.filter(Boolean); const last = path.pop() || '';
-        const relForms = new Set(u.f); D.forms.forEach(f => { if (f.relLinks.some(r => r.title && u.ttl.replace(/\s/g, '').startsWith(r.title.replace(/[\s>]/g, '')) && f.ch === u.c)) relForms.add(f.no); });
-        h += `<div class="res"><div class="path">제${u.c}장 ${esc(SX.chapters[u.c])}${path.length ? ' › ' + path.map(esc).join(' › ') : ''}</div><div class="ttl">${mk(last)}</div>
-          <div class="ex${u.x ? '' : ' none'}">${u.x ? '“' + mk(u.x) + '”' : '이 부분은 표·목록이라 발췌를 싣지 않았어요. 편람 원문에서 확인하세요.'}</div>
-          <div class="pg">편람 ${u.pg}쪽 (PDF ${u.pdf}쪽)${u.k ? ' <span class="muted" style="font-weight:400">· 앞 쪽 제목에서 이어지는 쪽</span>' : ''}</div>
-          ${relForms.size ? `<div class="rel">${[...relForms].slice(0, 5).map(no => { const f = FORM[no]; return f ? (f.fill ? `<button type="button" class="btn btn-ghost btn-sm" data-fill="${no}">서식 ${no} ${esc(f.name)} 채우기</button>` : `<a class="btn btn-line btn-sm" href="${blankHref(no)}" download="${esc(fileName(f))}">서식 ${no} ${esc(f.name)} 받기</a>`) : ''; }).join('')}</div>` : ''}</div>`;
-      });
-      host.innerHTML = h; setTimeout(postH, 30);
+      // 같은 주제끼리 묶고(관련도 높은 묶음부터), 묶음 안은 편람 순서
+      const groups = new Map(); scored.forEach(({ u }) => { if (!groups.has(u.g)) groups.set(u.g, []); groups.get(u.g).push(u); });
+      findLeft = [...groups.values()].map(us => groupHtml(us.sort((a, b) => a.i - b.i), mk));
+      host.innerHTML = h; moreFind();
     });
   }
   function renderChips() {
@@ -1029,7 +1089,10 @@
   }
   $('#chips').addEventListener('click', e => { const b = e.target.closest('[data-chip]'); if (!b) return; const s = D.situations.find(x => x.id === b.dataset.chip); $('#findQ').value = s.title; runFind(s.q, s); });
   $('#findForm').addEventListener('submit', e => { e.preventDefault(); runFind($('#findQ').value); });
-  $('#findRes').addEventListener('click', e => { if (e.target.closest('[data-gosit]')) e.preventDefault(); });
+  $('#findRes').addEventListener('click', e => { if (e.target.closest('[data-gosit]')) e.preventDefault();
+    if (e.target.closest('.find-more')) { moreFind(true); return; }
+    const row = e.target.closest('button.res-row, button.res-t'); if (row) { const o = row.getAttribute('aria-expanded') !== 'true'; row.setAttribute('aria-expanded', o); $('#' + row.getAttribute('aria-controls')).hidden = !o; }
+  });
 
   renderAll(); try { history.replaceState(stateNow(), ''); } catch (e) {} renderFlow();
   // 검사용: 고치지 않은 새 서식 문서

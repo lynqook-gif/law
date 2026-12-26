@@ -4216,7 +4216,7 @@ document.getElementById('tabs').addEventListener('click', e => {
 /* 업무편람(서식·찾기)은 manual.html 따로 파일. 처음 열 때만 불러옴 (2026-12-24 시험판) */
 document.getElementById('tabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.dataset.tab !== 'manual') return;
-  const fr = document.getElementById('manualFrame'); if (!fr.getAttribute('src')) fr.src = 'manual.html?v=20261231';
+  const fr = document.getElementById('manualFrame'); if (!fr.getAttribute('src')) fr.src = 'manual.html?v=20270102';
 });
 /* 업무편람 화면이 보내는 높이·이동 요청 (파일로 직접 열어도 되게 postMessage) */
 window.addEventListener('message', e => {
