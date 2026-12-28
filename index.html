@@ -1057,7 +1057,7 @@
 
 </main>
 
-<footer class="credit">제작자: 정주고등학교 박지은 &nbsp;/&nbsp; 문의·건의: <b>ican6363@naver.com</b></footer>
+<footer class="credit">제작자: 교행e</footer>
 
 <script>
 /* 새로고침 시 브라우저가 이전 스크롤 위치(맨 밑 등)를 자동 복원하는 것을 막음 — "처음 켰을 때 밑에 있어" 문제 */
@@ -3616,7 +3616,7 @@ function schoolYearOf(dateStr){
   const y=+p[0],m=+p[1];
   return String(m>=3?y:y-1);
 }
-/* "교육행정 9급 박지은"처럼 직함+성명이 붙어있는 자유서식 필드에서 마지막 단어(성명)만 추출 */
+/* "교육행정 9급 홍길동"처럼 직함+성명이 붙어있는 자유서식 필드에서 마지막 단어(성명)만 추출 */
 function nameToken(s){return (s||'').trim().split(/\s+/).pop()||'';}
 function buildBoardMeetingHtml(mt,idx,anonymize){
   const yr=mt.schoolYear||schoolYearOf(mt.date);
